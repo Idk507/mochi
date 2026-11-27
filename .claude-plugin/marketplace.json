@@ -1,0 +1,14 @@
+{
+  "name": "mochi-pet",
+  "description": "Mochi, an animated desktop pet companion for Claude Code.",
+  "owner": {
+    "name": "Mochi contributors"
+  },
+  "plugins": [
+    {
+      "name": "mochi",
+      "source": "./plugin",
+      "description": "Shows what your Claude Code sessions are doing as an animated desktop pet."
+    }
+  ]
+}

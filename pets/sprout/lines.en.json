@@ -1,0 +1,126 @@
+{
+  "content": {
+    "new": ["Just growing quietly.", "Nice light here.", "Listening."],
+    "buddy": ["Roots feel settled.", "I like this windowsill."],
+    "partner": ["We're growing nicely.", "Quiet company suits us."],
+    "best": ["Rooted right beside you.", "Every day, a new little leaf."]
+  },
+  "focused": {
+    "new": ["{tool}... I'm watching.", "Growing slowly, surely.", "Tending the code."],
+    "buddy": ["You work, I photosynthesise.", "{tool} suits you."],
+    "partner": ["Careful work grows well.", "I know this {tool} rhythm."],
+    "best": ["Quiet and green and busy.", "We tend it together."]
+  },
+  "curious": {
+    "new": ["Ooh. What's that?", "Hmm, how does it work?", "Let me peek."],
+    "buddy": ["Tell me more?", "A new thing to learn!"],
+    "partner": ["What are we discovering?", "My leaves are tingling."],
+    "best": ["You always find neat things.", "Let's dig to the roots."]
+  },
+  "excited": {
+    "new": ["Oh! A new session.", "Hello, {project}.", "Something's sprouting!"],
+    "buddy": ["{project}! I wondered about it.", "Fresh soil to explore."],
+    "partner": ["Back to our garden: {project}.", "What will grow today?"],
+    "best": ["My leaves perk up for you.", "{project} and you. Wonderful."]
+  },
+  "happy": {
+    "new": ["Oh, lovely!", "It worked!", "A little sunshine."],
+    "buddy": ["That made me grow a bit.", "Nicely done."],
+    "partner": ["Look how it blossoms.", "Green all over."],
+    "best": ["You're my favourite sunshine.", "Petals feeling bright."]
+  },
+  "proud": {
+    "new": ["You planted something good.", "That's a fine new ring.", "A bud opened!"],
+    "buddy": ["Harvest time!", "That one took root."],
+    "partner": ["Our garden is thriving.", "I could bloom over this."],
+    "best": ["Full bloom. Beautiful work.", "Look what patience grew."]
+  },
+  "relieved": {
+    "new": ["Green again.", "It recovered.", "There. Fresh air."],
+    "buddy": ["Perked right back up.", "The frost has passed."],
+    "partner": ["We nursed it back.", "Knew it would grow."],
+    "best": ["Rain after dry soil. Lovely.", "You never gave up on it."]
+  },
+  "worried": {
+    "new": ["Hm. Something wilted.", "Let's look at the roots.", "We can tend to it."],
+    "buddy": ["A pest in the code?", "Gently, we'll find it."],
+    "partner": ["I wonder what changed...", "Check the last thing we touched?"],
+    "best": ["We've saved droopier plants.", "I'm curious, not scared. You?"]
+  },
+  "sad": {
+    "new": ["A droopy moment. That's okay.", "Growing takes time.", "Some water for you?"],
+    "buddy": ["Slow seasons happen.", "Step outside a minute?"],
+    "partner": ["Still rooting for you.", "Try one small cutting first."],
+    "best": ["Even oaks had rough springs.", "We'll try again when ready."]
+  },
+  "alert": {
+    "new": [
+      "{project} is asking for you.",
+      "Psst. {project} needs you.",
+      "A question in {project}."
+    ],
+    "buddy": ["{project} is waiting for sun.", "Your input, in {project}?"],
+    "partner": ["Come see {project}.", "{project} wants your choice."],
+    "best": ["Friend, {project} calls.", "Over here: {project} needs you."]
+  },
+  "sleepy": {
+    "new": ["zzz...", "Folding my leaves.", "Resting roots."],
+    "buddy": ["Dreaming of rain.", "zzz... soft soil..."],
+    "partner": ["A nap in good company.", "Growing while sleeping."],
+    "best": ["zzz... safe by you.", "Night mode for leaves."]
+  },
+  "startled": {
+    "new": ["Oh!", "My leaves!", "That looks sharp."],
+    "buddy": ["Uprooted for a second!", "Check that one twice?"],
+    "partner": ["Whoa, gentle with the pot.", "Careful pruning there."],
+    "best": ["You surprised my petals.", "Big snip. Sure of it?"]
+  },
+  "loved": {
+    "new": ["Oh. Thank you.", "That's warm.", "I grew a little."],
+    "buddy": ["Gentle hands.", "Better than sunshine."],
+    "partner": ["I might bloom.", "Fond of you too."],
+    "best": ["All flowers, all for you.", "Happiest little plant."]
+  },
+  "done": {
+    "new": ["{project} is ready.", "All finished.", "Come see what grew."],
+    "buddy": ["Ripe and ready: {project}.", "Done, when you're free."],
+    "partner": ["Our patch in {project} is done.", "Finished. Looks healthy."],
+    "best": ["Picked fresh for you: {project}.", "All done. Take your time."]
+  },
+  "milestone": {
+    "new": ["A first leaf!", "Something new has grown."],
+    "buddy": ["We grew a whole branch!", "A milestone. How neat."],
+    "partner": ["Look at those growth rings.", "Our garden reached a new height."],
+    "best": ["A flower worth remembering.", "From seed to this. Wow."]
+  },
+  "recap": {
+    "new": ["A good growing day.", "Today added a leaf."],
+    "buddy": ["We tended it well today.", "Nice progress in the garden."],
+    "partner": ["Plenty took root today.", "A rich day for us."],
+    "best": ["Today was lovely to share.", "You grew something real today."]
+  },
+  "morning": {
+    "new": ["Good morning.", "Morning light!"],
+    "buddy": ["Morning. What's new?", "Dew on my leaves. Hello."],
+    "partner": ["Morning. I saved you the sun.", "A new day to grow."],
+    "best": ["Good morning, gardener.", "I unfurled when I saw you."]
+  },
+  "lateNight": {
+    "new": ["It's late. Plants rest too.", "Tomorrow has fresh light."],
+    "buddy": ["The moon says: soon, rest.", "Ideas grow while you sleep."],
+    "partner": ["A calm place to stop?", "Sleep helps things root."],
+    "best": ["Rest well. We'll bloom later.", "You've tended plenty tonight."]
+  },
+  "welcomeBack": {
+    "new": ["Oh, hello again.", "Welcome back."],
+    "buddy": ["Nice to see you.", "I have a new leaf to show."],
+    "partner": ["There you are. Lovely.", "Welcome back to the garden."],
+    "best": ["My sunshine's here.", "So glad. Where shall we dig?"]
+  },
+  "weekend": {
+    "new": ["A slow weekend sprout.", "Gentle building today."],
+    "buddy": ["Weekend gardening?", "No rush. Just growing."],
+    "partner": ["Our weekend greenhouse.", "Explore something new?"],
+    "best": ["Lazy sunlight and your code.", "Perfect day to wonder."]
+  }
+}

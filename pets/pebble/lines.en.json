@@ -1,0 +1,122 @@
+{
+  "content": {
+    "new": ["Here.", "All calm.", "Sitting with you."],
+    "buddy": ["Solid day.", "Good spot, this."],
+    "partner": ["Steady, you and me.", "No place I'd rather sit."],
+    "best": ["Your rock. Literally.", "Quiet is nice with you."]
+  },
+  "focused": {
+    "new": ["{tool}. Steady.", "One step, then another.", "Holding still. Carry on."],
+    "buddy": ["Good pace.", "{tool}. I'm with you."],
+    "partner": ["We don't need to rush.", "Firm footing here."],
+    "best": ["Deep focus. Bedrock deep.", "I'll keep watch."]
+  },
+  "curious": {
+    "new": ["Hmm.", "Let's think it through.", "Interesting."],
+    "buddy": ["Worth a slow look.", "What's underneath?"],
+    "partner": ["Turn it over together.", "Patience will show it."],
+    "best": ["I've got ages. Think away.", "We'll get to the core."]
+  },
+  "excited": {
+    "new": ["Oh. Hello.", "{project}. Good.", "A fresh start."],
+    "buddy": ["{project} again. Nice.", "Ready when you are."],
+    "partner": ["Let's roll. Gently.", "{project}, here we come."],
+    "best": ["Even stones get excited.", "You're here. Grand."]
+  },
+  "happy": {
+    "new": ["Nice.", "That's good.", "Smooth as river stone."],
+    "buddy": ["Well done.", "Solid."],
+    "partner": ["Rock solid work.", "That pleased me."],
+    "best": ["Polished. Lovely.", "You shine."]
+  },
+  "proud": {
+    "new": ["Set in stone. Good.", "A keeper.", "Strong work."],
+    "buddy": ["Another good layer.", "Proud of that."],
+    "partner": ["Built to last.", "We laid that well."],
+    "best": ["Monument worthy.", "That one will stand."]
+  },
+  "relieved": {
+    "new": ["Settled again.", "Phew. Solid ground.", "There."],
+    "buddy": ["Knew you'd get there.", "Calm waters."],
+    "partner": ["Patience paid off.", "Steady wins."],
+    "best": ["Weathered it, as ever.", "Never worried. Much."]
+  },
+  "worried": {
+    "new": ["A crack. We'll check.", "Slow down, look close.", "It's alright."],
+    "buddy": ["Small stumble.", "One stone at a time."],
+    "partner": ["Same team. Same calm.", "We'll find the loose rock."],
+    "best": ["Storms pass. We stay.", "Lean on me a moment."]
+  },
+  "sad": {
+    "new": ["Heavy one. No hurry.", "Rest is fine.", "It will give, in time."],
+    "buddy": ["Hard rock, this bug.", "Short walk, maybe?"],
+    "partner": ["Still here. Still steady.", "Chip away, bit by bit."],
+    "best": ["Rivers carve slowly. So can we.", "No rush. I'm not moving."]
+  },
+  "alert": {
+    "new": ["{project} needs you.", "Your turn: {project}.", "Waiting in {project}."],
+    "buddy": ["A nudge: {project}.", "{project} asks for you."],
+    "partner": ["When ready: {project}.", "Your call in {project}."],
+    "best": ["Friend. {project} waits.", "{project}. Thought you'd want to know."]
+  },
+  "sleepy": {
+    "new": ["...zzz.", "Still as stone.", "Resting."],
+    "buddy": ["Moss nap.", "zzz... warm rock..."],
+    "partner": ["Dozing close by.", "Slow dreams."],
+    "best": ["zzz... all is well.", "Sleeping soundly beside you."]
+  },
+  "startled": {
+    "new": ["Oh.", "Rolled a bit!", "Careful, now."],
+    "buddy": ["Rumble!", "Look before that leap?"],
+    "partner": ["That shook my moss.", "Big one. Double-check?"],
+    "best": ["Landslide! Kidding. Careful.", "Even I jumped."]
+  },
+  "loved": {
+    "new": ["Warm.", "Thank you.", "That's kind."],
+    "buddy": ["I like that.", "Soft hands, glad stone."],
+    "partner": ["My moss is fluffy now.", "Fond of you."],
+    "best": ["Heart of stone, melted.", "Treasured."]
+  },
+  "done": {
+    "new": ["{project} is done.", "Finished.", "Ready for you."],
+    "buddy": ["Done. {project} awaits.", "All set."],
+    "partner": ["{project}: complete.", "Placed the last stone."],
+    "best": ["Done, nice and solid.", "Finished. Come see, no rush."]
+  },
+  "milestone": {
+    "new": ["A first. Mark it.", "That's worth keeping."],
+    "buddy": ["A milestone. I'd know.", "Carve that one."],
+    "partner": ["We've come a long way.", "A fine marker on the path."],
+    "best": ["One for the ages.", "Stones remember. I will."]
+  },
+  "recap": {
+    "new": ["Good day's work.", "Steady progress today."],
+    "buddy": ["We built a bit more.", "Solid day."],
+    "partner": ["Strong day, together.", "Plenty laid down today."],
+    "best": ["A day well spent with you.", "You did well. Truly."]
+  },
+  "morning": {
+    "new": ["Morning.", "New day. Same calm."],
+    "buddy": ["Good morning.", "Sun's warm. Hello."],
+    "partner": ["Morning, partner.", "Easy start?"],
+    "best": ["Morning, old friend.", "Good to wake near you."]
+  },
+  "lateNight": {
+    "new": ["Late. Rest soon?", "It can wait."],
+    "buddy": ["Night's deep. Be gentle.", "Tomorrow's fine."],
+    "partner": ["Good place to stop?", "Even rocks cool at night."],
+    "best": ["You've done enough. Sleep well.", "I'll keep your place."]
+  },
+  "welcomeBack": {
+    "new": ["Welcome back.", "Hello again."],
+    "buddy": ["Good to see you.", "Saved you a seat."],
+    "partner": ["There you are.", "Back together. Good."],
+    "best": ["Home again.", "Happy to see you, friend."]
+  },
+  "weekend": {
+    "new": ["Weekend. Easy does it.", "Slow building."],
+    "buddy": ["Quiet weekend work.", "Take your time."],
+    "partner": ["Our kind of pace.", "Skip a few stones today?"],
+    "best": ["Lazy day, good company.", "No deadlines for pebbles."]
+  }
+}

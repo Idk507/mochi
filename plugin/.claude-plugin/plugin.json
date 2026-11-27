@@ -1,0 +1,11 @@
+{
+  "name": "mochi",
+  "displayName": "Mochi",
+  "version": "1.0.0",
+  "description": "An animated desktop pet that shows what your Claude Code sessions are doing. Everything stays on your machine.",
+  "author": {
+    "name": "Mochi contributors"
+  },
+  "license": "MIT",
+  "keywords": ["pet", "companion", "status", "desktop", "notifications"]
+}

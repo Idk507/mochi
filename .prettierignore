@@ -1,0 +1,9 @@
+node_modules
+out
+dist
+release
+coverage
+plugin/dist
+docs
+*.md
+package-lock.json

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mochi</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/overlay.css" />
+    <link rel="stylesheet" href="./styles/bubble.css" />
+    <link rel="stylesheet" href="./styles/panel.css" />
+    <link rel="stylesheet" href="./styles/controls.css" />
+    <link rel="stylesheet" href="./styles/corners.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="stack">
+        <button id="bubble" type="button" data-kind="speech" hidden>
+          <span id="bubble-icon" aria-hidden="true" hidden></span>
+          <span class="bubble-words" aria-hidden="true">
+            <span id="bubble-ghost"></span>
+            <span id="bubble-text"></span>
+          </span>
+        </button>
+
+        <button id="chip" type="button" data-activity="idle" aria-haspopup="dialog" hidden>
+          <span class="dot" aria-hidden="true"></span>
+          <span id="chip-headline"></span>
+          <span id="chip-todo" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle class="ring-track" cx="10" cy="10" r="8" />
+              <circle
+                id="chip-ring"
+                class="ring-value"
+                cx="10"
+                cy="10"
+                r="8"
+                pathLength="100"
+                stroke-dasharray="0 100"
+              />
+            </svg>
+            <span id="chip-todo-text"></span>
+          </span>
+          <span id="chip-count" hidden></span>
+        </button>
+
+        <div id="pet-wrap">
+          <button id="pet" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <canvas id="sprite" width="128" height="128" aria-hidden="true"></canvas>
+          </button>
+          <span id="waiting-badge" title="Still waiting for you" hidden>?</span>
+        </div>
+      </div>
+
+      <section id="panel" role="dialog" aria-labelledby="panel-title" hidden>
+        <header>
+          <h1 id="panel-title">Mochi</h1>
+          <button id="panel-close" type="button" aria-label="Close the panel">×</button>
+        </header>
+        <p id="panel-message" role="status"></p>
+        <div class="panel-body">
+          <h2>Sessions</h2>
+          <ul id="sessions"></ul>
+          <p id="sessions-empty" class="hint">No Claude Code sessions right now.</p>
+
+          <h2>Together</h2>
+          <p id="bond-level"></p>
+          <div
+            id="bond-bar"
+            role="progressbar"
+            aria-label="Bond"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div id="bond-fill"></div>
+          </div>
+          <p id="streak" class="hint"></p>
+          <dl class="stats">
+            <div>
+              <dt>Tests passed</dt>
+              <dd id="stat-passed">0</dd>
+            </div>
+            <div>
+              <dt>Tests failed</dt>
+              <dd id="stat-failed">0</dd>
+            </div>
+            <div>
+              <dt>Commits</dt>
+              <dd id="stat-commits">0</dd>
+            </div>
+            <div>
+              <dt>Sessions</dt>
+              <dd id="stat-sessions">0</dd>
+            </div>
+          </dl>
+
+          <h2>Settings</h2>
+          <div class="row">
+            <button id="toggle-quiet" class="toggle" type="button" aria-pressed="false">
+              Quiet mode
+            </button>
+            <button id="toggle-focus" class="toggle" type="button" aria-pressed="false">
+              Focus mode
+            </button>
+          </div>
+          <div class="row" role="group" aria-label="Desktop notifications">
+            <span class="row-label">Notifications</span>
+            <button id="notify-on" class="toggle" type="button" aria-pressed="false">On</button>
+            <button id="notify-off" class="toggle" type="button" aria-pressed="false">Off</button>
+          </div>
+          <label class="row">
+            <span class="row-label">Size</span>
+            <input id="size" type="range" />
+            <output id="size-value" for="size"></output>
+          </label>
+          <label class="row">
+            <span class="row-label">Opacity</span>
+            <input id="opacity" type="range" />
+            <output id="opacity-value" for="opacity"></output>
+          </label>
+
+          <h2>Pets</h2>
+          <div id="pets"></div>
+          <button id="hide-pet" type="button">Hide pet</button>
+          <p class="hint">Bring it back from the tray, or with /mochi:pet wake.</p>
+        </div>
+      </section>
+
+      <p id="offline" role="status" hidden>
+        Mochi is not connected. Start it with <code>mochi start</code>.
+      </p>
+      <p id="announcer" class="sr-only" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

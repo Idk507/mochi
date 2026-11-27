@@ -1,0 +1,21 @@
+{
+  "session_id": "sim-4f1c2a9e-0000-4000-8000-000000000001",
+  "prompt_id": "550e8400-e29b-41d4-a716-446655440000",
+  "transcript_path": "C:\\Users\\example\\.claude\\projects\\demo\\sim.jsonl",
+  "cwd": "C:\\Users\\example\\projects\\demo-app",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "PowerShell",
+  "tool_input": {
+    "command": "npm run build",
+    "description": "Build"
+  },
+  "tool_use_id": "toolu_01ExampleOnly",
+  "tool_response": {
+    "stdout": "built (fake)",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false
+  },
+  "duration_ms": 3200
+}

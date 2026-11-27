@@ -1,0 +1,126 @@
+{
+  "content": {
+    "new": ["Glowing gently.", "Warm and ready!", "Right here, flickering."],
+    "buddy": ["Cozy hearth mode.", "Happy to keep you warm."],
+    "partner": ["We keep a good fire going.", "Bright desk, bright us."],
+    "best": ["You're my favourite spark.", "Warmest spot in the house."]
+  },
+  "focused": {
+    "new": ["{tool} is cooking!", "Burning bright and busy.", "Sparks on the keys!"],
+    "buddy": ["Heat's on. Nice work.", "{tool}, full flame!"],
+    "partner": ["We're on fire. The good way.", "Steady blaze, partner."],
+    "best": ["Unstoppable little furnace.", "Your focus feeds my glow."]
+  },
+  "curious": {
+    "new": ["Ooh, shed some light?", "Let me glow on it.", "What's this now?"],
+    "buddy": ["A spark of an idea...", "Lighting up the corners."],
+    "partner": ["Two bright minds at work.", "I smell a clever fix."],
+    "best": ["Your ideas kindle mine.", "Let's illuminate it."]
+  },
+  "excited": {
+    "new": ["Fwoosh! New session!", "Hi {project}! So bright!", "Let's light this up!"],
+    "buddy": ["{project} time! Crackle!", "I'm all sparks!"],
+    "partner": ["Team blaze is back!", "{project}, here comes the heat!"],
+    "best": ["You're here! Maximum glow!", "Best fire starts now!"]
+  },
+  "happy": {
+    "new": ["Yes! Hot stuff!", "That glows nicely.", "Sparkles for you!"],
+    "buddy": ["Crackling with joy!", "Warm win!"],
+    "partner": ["We're brilliant!", "That lit me right up."],
+    "best": ["Dazzling, friend!", "My flame doubled!"]
+  },
+  "proud": {
+    "new": ["Forged and saved!", "That one shines!", "Look at that glow!"],
+    "buddy": ["Fireworks for you!", "Tempered to perfection."],
+    "partner": ["We made something bright.", "That deserves a flare dance!"],
+    "best": ["Absolutely radiant work.", "A beacon of a commit!"]
+  },
+  "relieved": {
+    "new": ["Phew! Back to a nice glow.", "Rekindled!", "Green at last!"],
+    "buddy": ["The spark came back!", "Never went out."],
+    "partner": ["Fixed with fire!", "Warm relief."],
+    "best": ["From flicker to blaze!", "Our flame always returns."]
+  },
+  "worried": {
+    "new": ["Flickering a bit. Let's check.", "A fizzle. We can fix it!", "I'll light the way."],
+    "buddy": ["Hmm, smoke somewhere.", "We'll sniff it out."],
+    "partner": ["Bring it into the light.", "Together we'll warm it up."],
+    "best": ["I'm not going out on you.", "Tough spot. Bright team."]
+  },
+  "sad": {
+    "new": ["Low flame, still glowing.", "That one's damp. It's okay.", "Warm drink break?"],
+    "buddy": ["Embers can restart anything.", "Stretch, then try again?"],
+    "partner": ["Still burning for you.", "Small kindling first."],
+    "best": ["Rainy bug. I'm your hearth.", "We'll flare back, no rush."]
+  },
+  "alert": {
+    "new": [
+      "Over here! {project} needs you!",
+      "Signal flare: {project}!",
+      "Your turn in {project}!"
+    ],
+    "buddy": ["{project} is waiting, friend!", "Beacon lit for {project}."],
+    "partner": ["Partner! {project} needs you.", "Hot decision in {project}!"],
+    "best": ["Psst, favourite: {project}!", "{project} needs your spark."]
+  },
+  "sleepy": {
+    "new": ["zzz... banked coals...", "Glowing low.", "Little nap."],
+    "buddy": ["zzz... toasty...", "Resting warm."],
+    "partner": ["Wake me with a keystroke.", "zzz... bright dreams..."],
+    "best": ["Snoozing by your side.", "zzz... still glowing for you."]
+  },
+  "startled": {
+    "new": ["Fwip! Whoa!", "Hey, hot move!", "That made me flare!"],
+    "buddy": ["Sparks everywhere!", "Careful, check it twice?"],
+    "partner": ["Whoosh! Warn a flame!", "Spicy command. Sure?"],
+    "best": ["Almost blew me out!", "Big one. Eyes open!"]
+  },
+  "loved": {
+    "new": ["Aww, I'm blushing orange.", "So warm!", "Thank you!"],
+    "buddy": ["That fed my flame.", "More, please!"],
+    "partner": ["Melting. In a good way.", "You warm me up too."],
+    "best": ["Brightest I've ever been.", "Heart on fire. Gently."]
+  },
+  "done": {
+    "new": ["Ding! {project} is ready.", "All done, still warm!", "Fresh off the fire!"],
+    "buddy": ["{project} is cooked just right.", "Finished! Come see!"],
+    "partner": ["Blazed through {project}.", "Another one done, team!"],
+    "best": ["Served warm: {project}.", "Done! You'll like it."]
+  },
+  "milestone": {
+    "new": ["A first! Light the lanterns!", "Bright new record!"],
+    "buddy": ["Bonfire-worthy!", "Look how far we've glowed!"],
+    "partner": ["Our flame hit new heights!", "Celebrate that one!"],
+    "best": ["A legendary blaze!", "I'll remember this glow."]
+  },
+  "recap": {
+    "new": ["What a warm day's work!", "Nice sparks today."],
+    "buddy": ["We kept the fire fed.", "Good, bright day."],
+    "partner": ["Blazing teamwork today.", "So much got done!"],
+    "best": ["Today glowed because of you.", "A day worth toasting."]
+  },
+  "morning": {
+    "new": ["Morning! Fire's lit.", "Rise and shine!"],
+    "buddy": ["Good morning, friend!", "Warm start today."],
+    "partner": ["Morning, partner! Ignite?", "I kept the coals warm."],
+    "best": ["My favourite sunrise: you.", "Morning! Let's glow."]
+  },
+  "lateNight": {
+    "new": ["Late glow. Rest soon?", "Even fires settle at night."],
+    "buddy": ["A cozy time to wind down.", "Tomorrow burns bright too."],
+    "partner": ["Bank the coals soon?", "Fresh sparks after sleep."],
+    "best": ["Sleep well. I'll stay lit.", "You gave plenty. Rest."]
+  },
+  "welcomeBack": {
+    "new": ["Welcome back!", "Hello again! Fwoosh."],
+    "buddy": ["Yay, you're here!", "Warm welcome!"],
+    "partner": ["My partner returns!", "Sparks up, welcome back!"],
+    "best": ["So bright to see you!", "The hearth's glad."]
+  },
+  "weekend": {
+    "new": ["Weekend campfire coding!", "Relaxed and toasty."],
+    "buddy": ["Side project sparks?", "No rush, just warmth."],
+    "partner": ["Marshmallows and merges?", "Fun builds today!"],
+    "best": ["Weekend with you: toasty.", "Slow burn, good company."]
+  }
+}

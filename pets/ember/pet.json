@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "ember",
+  "name": "Ember",
+  "author": "Mochi contributors",
+  "version": "1.0.0",
+  "description": "A tiny friendly flame that glows brighter whenever things go well.",
+  "spritesheet": "spritesheet.png",
+  "frame": {
+    "width": 64,
+    "height": 64
+  },
+  "scale": 2,
+  "pixelArt": true,
+  "personality": {
+    "cheer": 0.95,
+    "energy": 0.8,
+    "chattiness": 0.6,
+    "curiosity": 0.55
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "blink": {
+      "row": 1,
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "next": "idle"
+    },
+    "think": {
+      "row": 2,
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "work": {
+      "row": 3,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "wave": {
+      "row": 4,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "happy": {
+      "row": 5,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "next": "idle"
+    },
+    "celebrate": {
+      "row": 6,
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "next": "idle"
+    },
+    "worried": {
+      "row": 7,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "sad": {
+      "row": 8,
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "sleep": {
+      "row": 9,
+      "frames": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "startled": {
+      "row": 10,
+      "frames": 3,
+      "fps": 9,
+      "loop": false,
+      "next": "idle"
+    },
+    "loved": {
+      "row": 11,
+      "frames": 6,
+      "fps": 7,
+      "loop": false,
+      "next": "idle"
+    },
+    "dragged": {
+      "row": 12,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "dance": {
+      "row": 13,
+      "frames": 8,
+      "fps": 8,
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "emotionMap": {
+    "content": "idle",
+    "focused": "work",
+    "curious": "think",
+    "excited": "happy",
+    "happy": "happy",
+    "proud": "celebrate",
+    "relieved": "happy",
+    "worried": "worried",
+    "sad": "sad",
+    "alert": "wave",
+    "sleepy": "sleep",
+    "startled": "startled",
+    "loved": "loved"
+  }
+}

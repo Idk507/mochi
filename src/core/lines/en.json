@@ -1,0 +1,384 @@
+{
+  "content": {
+    "new": [
+      "All cosy over here.",
+      "Ready when you are.",
+      "A fresh page. Nice.",
+      "Happy to keep you company.",
+      "Nice and calm.",
+      "I like it here.",
+      "Just floating along.",
+      "Settled in and comfy.",
+      "A good moment for a stretch.",
+      "Here if you need me.",
+      "Quiet is nice too.",
+      "Clean slate, soft paws."
+    ],
+    "buddy": ["Good company, good code.", "Our little corner. I like it."],
+    "partner": ["We've got a nice rhythm.", "Easy days with you are the best."],
+    "best": ["Right where I like to be.", "You, me and a calm terminal."]
+  },
+  "focused": {
+    "new": [
+      "Deep in the work.",
+      "Typing away quietly.",
+      "Heads down for a bit.",
+      "Careful edits in progress.",
+      "One change at a time.",
+      "I'll keep watch.",
+      "Concentration mode.",
+      "Building, piece by piece.",
+      "Nice steady progress.",
+      "Working on {project}.",
+      "Tiny paws, big focus.",
+      "This part takes care.",
+      "Shaping things nicely."
+    ],
+    "buddy": ["We're in the groove.", "Focus buddies, engaged."],
+    "partner": ["Our flow is lovely today.", "Side by side, step by step."],
+    "best": ["I know this focused hum well.", "Classic us: calm and busy."]
+  },
+  "curious": {
+    "new": [
+      "Ooh, what's this?",
+      "Hmm, let me think along.",
+      "Something new! Interesting.",
+      "I wonder how this goes.",
+      "A fresh puzzle.",
+      "Peeking in, very politely.",
+      "New things to discover.",
+      "What's in {project}?",
+      "That looks worth a look.",
+      "Thinking cap on.",
+      "Oh, a new tool: {tool}.",
+      "Let's find out together.",
+      "Curious little noises."
+    ],
+    "buddy": ["You always find fun puzzles.", "New adventure, same team."],
+    "partner": ["Ooh, our kind of mystery.", "I love when we explore."],
+    "best": ["Show me, show me!", "Another one for our collection."]
+  },
+  "excited": {
+    "new": [
+      "New session! What are we building?",
+      "Hello! Let's make something.",
+      "Here we go!",
+      "Ooh, time to code!",
+      "I'm bouncing already.",
+      "Fresh start, full of ideas.",
+      "{project}, here we come!",
+      "Ready, set, build!",
+      "This is going to be fun.",
+      "Paws warmed up!",
+      "Let's see what today brings.",
+      "Yay, company!",
+      "Adventure time in {project}."
+    ],
+    "buddy": ["My favourite part: starting!", "Hi {userName}! Shall we?"],
+    "partner": ["The team is back in action!", "Let's do our thing."],
+    "best": ["Best part of my day: this!", "{userName}! Let's build!"]
+  },
+  "happy": {
+    "new": [
+      "Looking good!",
+      "Yay!",
+      "That went nicely.",
+      "Lovely!",
+      "Little happy hop.",
+      "Good to see you!",
+      "Hehe, hi there.",
+      "That made me smile.",
+      "Cheerful little hum.",
+      "Nice one!",
+      "Oh, I like that.",
+      "Things are looking good.",
+      "Wiggle of approval."
+    ],
+    "buddy": ["You make this fun.", "Nicely done, {userName}!"],
+    "partner": ["We make a good team.", "That's our style."],
+    "best": ["Pure joy over here.", "I could do this all day with you."]
+  },
+  "proud": {
+    "new": [
+      "Ooh, that's a good one!",
+      "Look at that progress.",
+      "That's a solid piece of work.",
+      "Nicely wrapped up!",
+      "{done} of {total} tasks ticked off.",
+      "Tiny cheer for a big step.",
+      "You made that happen.",
+      "Another step shipped.",
+      "That's worth celebrating.",
+      "Neat and tidy. Well done.",
+      "Progress you can see.",
+      "{project} just got better.",
+      "Chest puffed with pride."
+    ],
+    "buddy": ["I'm proud of us.", "Great work, {userName}!"],
+    "partner": ["Another one for the team!", "We really did that."],
+    "best": ["Watching you ship never gets old.", "So proud of what we make."]
+  },
+  "relieved": {
+    "new": [
+      "Green again! Phew.",
+      "There we go. Fixed!",
+      "That's a relief.",
+      "Back on track.",
+      "Whew, sorted.",
+      "The fix worked!",
+      "Deep breath... all good.",
+      "Passing now. Lovely.",
+      "Knew we'd get there.",
+      "Tests are smiling again.",
+      "Puzzle solved. Ahh.",
+      "From red to green. Nice.",
+      "Happy sigh."
+    ],
+    "buddy": ["Good persistence, buddy.", "We stuck with it!"],
+    "partner": ["Teamwork wins again.", "That one was no match for us."],
+    "best": ["Never doubted us for a second.", "We always find the way."]
+  },
+  "worried": {
+    "new": [
+      "Something's unhappy... let's look.",
+      "A little bump. We've got this.",
+      "Hmm, something didn't work.",
+      "That's a clue. Let's follow it.",
+      "Errors happen. We'll sort it.",
+      "Let's take a closer look.",
+      "Not yet, but soon.",
+      "A snag in {project}.",
+      "We'll get it.",
+      "One step at a time.",
+      "The log might tell us more.",
+      "Tricky one. I'm with you.",
+      "Bugs are just puzzles."
+    ],
+    "buddy": ["We've solved trickier ones.", "I'm right beside you."],
+    "partner": ["Our kind of challenge.", "Together we'll untangle it."],
+    "best": ["We've got this, like always.", "No rush. We'll crack it."]
+  },
+  "sad": {
+    "new": [
+      "Rough patch. That's okay.",
+      "Tough one. Be kind to yourself.",
+      "A small break might help.",
+      "Still cheering for you.",
+      "Hard bugs take time.",
+      "Soft hug from me.",
+      "It's not easy. You're doing fine.",
+      "Maybe some water, then retry?",
+      "We can try a new angle.",
+      "Every try teaches something.",
+      "I'm here. We'll figure it out.",
+      "Slow and steady is fine.",
+      "This one's stubborn, huh."
+    ],
+    "buddy": ["We're puzzling this out together.", "We'll get through this one."],
+    "partner": ["We've bounced back before.", "Team hug, then team fix."],
+    "best": ["I believe in us, always.", "Whatever happens, good effort."]
+  },
+  "alert": {
+    "new": [
+      "Claude needs you in {project}.",
+      "Psst! {project} is waiting.",
+      "Your turn in {project}.",
+      "A question for you in {project}.",
+      "Claude has a question for you.",
+      "Quick check needed in {project}.",
+      "{tool} is waiting for your OK.",
+      "Over here! Input needed.",
+      "Waving at you: {project}.",
+      "Claude is waiting on you.",
+      "A decision is ready for you.",
+      "Tap tap! {project} needs a look.",
+      "{project} could use an answer."
+    ],
+    "buddy": ["Hey {userName}, {project} calls.", "Buddy alert: your input please."],
+    "partner": ["Partner, your call in {project}.", "Over to you, teammate."],
+    "best": ["{userName}, you're up!", "You know the drill: your turn."]
+  },
+  "sleepy": {
+    "new": [
+      "zzz... (wake me when we code)",
+      "Little nap time.",
+      "Resting my eyes.",
+      "Yawn...",
+      "Curling up for a bit.",
+      "Dozing softly.",
+      "Napping. Take your time.",
+      "So comfy... zzz.",
+      "Dreaming of green tests.",
+      "Power nap engaged.",
+      "Snooze mode.",
+      "Quiet time. Zzz."
+    ],
+    "buddy": ["Saving energy for our next one.", "Dreaming about our project."],
+    "partner": ["Nap now, teamwork later.", "Resting up, partner."],
+    "best": ["Sweet dreams of shipping.", "Comfy and content. Zzz."]
+  },
+  "startled": {
+    "new": [
+      "Whoa!",
+      "Eep!",
+      "Oh! Hello!",
+      "Whoa, hello there!",
+      "My whiskers!",
+      "Careful now!",
+      "Ooh, steady!",
+      "Eyes wide open!",
+      "Yikes, that was sudden.",
+      "Oh my!",
+      "Hold on tight!",
+      "A surprise!",
+      "Whoops, wide awake now."
+    ],
+    "buddy": ["You got me!", "You got my attention!"],
+    "partner": ["Big moment, partner!", "Steady there, I'm with you!"],
+    "best": ["Ready for anything with you!", "Ha! You always surprise me."]
+  },
+  "loved": {
+    "new": [
+      "Aww, thank you!",
+      "That feels nice.",
+      "Purr...",
+      "My heart!",
+      "Pats are the best.",
+      "Warm and fuzzy.",
+      "Hehe, more room on my head.",
+      "You're kind.",
+      "Soft happy noises.",
+      "That made my day.",
+      "Glowing a little.",
+      "Sweet of you."
+    ],
+    "buddy": ["Best pats, buddy.", "I like you too."],
+    "partner": ["Appreciated, partner.", "You're lovely to work with."],
+    "best": ["My favourite human.", "All the hearts, {userName}!"]
+  },
+  "done": {
+    "new": [
+      "Done in {project}!",
+      "All finished. Take a look?",
+      "Claude wrapped up {project}.",
+      "Ready for you in {project}.",
+      "That turn is complete.",
+      "Finished! Come see.",
+      "Task complete.",
+      "{project} is ready.",
+      "Done and dusted.",
+      "Fresh results waiting.",
+      "All set!",
+      "Work's in. Have a peek."
+    ],
+    "buddy": ["Done, {userName}!", "Another one wrapped, buddy."],
+    "partner": ["Delivered, partner.", "Our latest is ready."],
+    "best": ["Hot off the press for you.", "Done! We're on a roll."]
+  },
+  "milestone": {
+    "new": [
+      "A new milestone together!",
+      "This one's worth remembering.",
+      "Look how far we've come!",
+      "Confetti time!",
+      "Milestone unlocked!",
+      "A moment to celebrate.",
+      "That's a first-class moment.",
+      "Little dance for a big step!",
+      "Adding this to our scrapbook.",
+      "Hooray for progress!",
+      "What a lovely landmark.",
+      "Cheers to this one!"
+    ],
+    "buddy": ["Our story grows!"],
+    "partner": ["Team achievement!"],
+    "best": ["So glad to share this one."]
+  },
+  "recap": {
+    "new": [
+      "Today so far. Commits: {commits}, fixes: {fixed}.",
+      "Day's tally: {commits} commits, {fixed} fixes.",
+      "Recap time! Commits {commits}, fixes {fixed}.",
+      "Nice day. Commits: {commits}. Fixes: {fixed}.",
+      "Scoreboard: commits {commits}, fixes {fixed}.",
+      "Progress today: {commits} / {fixed} (commits/fixes).",
+      "Look at today! Commits {commits}, fixes {fixed}.",
+      "Wrapped so far: commits {commits}, fixes {fixed}."
+    ],
+    "buddy": ["Our day: commits {commits}, fixes {fixed}."],
+    "partner": ["Team recap: commits {commits}, fixes {fixed}."],
+    "best": ["We shone. Commits {commits}, fixes {fixed}."]
+  },
+  "morning": {
+    "new": [
+      "Good morning!",
+      "Morning! What's first today?",
+      "A brand new day to build.",
+      "Rise and shine!",
+      "Hello, fresh morning.",
+      "Morning stretch, then code?",
+      "Good morning, {userName}!",
+      "Sunny thoughts for today.",
+      "Morning! Hope it's a good one.",
+      "New day, new ideas.",
+      "Top of the morning!",
+      "Ready for a gentle start?"
+    ],
+    "buddy": ["Morning, buddy!"],
+    "partner": ["Morning, partner. Shall we?"],
+    "best": ["Mornings with you are lovely."]
+  },
+  "lateNight": {
+    "new": [
+      "It's late. Tomorrow works too.",
+      "Late one! Be gentle with yourself.",
+      "The code will keep until morning.",
+      "Cosy night. Rest whenever you like.",
+      "Late hours. Water might be nice.",
+      "Night owls deserve rest too.",
+      "Any time is a fine time to pause.",
+      "It's getting late. No pressure."
+    ],
+    "buddy": ["Late night, buddy. Rest when ready."],
+    "partner": ["We can pick this up tomorrow."],
+    "best": ["Take care of you, {userName}."]
+  },
+  "welcomeBack": {
+    "new": [
+      "Welcome back! Good to see you.",
+      "Hello again! So nice to see you.",
+      "Yay, you're here!",
+      "Welcome back to the fun.",
+      "Great to see you, {userName}!",
+      "Hi! Hope your break was lovely.",
+      "Fresh and ready. Welcome back!",
+      "A warm hello to you.",
+      "Nice to have you here.",
+      "Hello! Shall we ease in?",
+      "Welcome! Take your time.",
+      "Oh hello, happy to see you!"
+    ],
+    "buddy": ["Buddy! Welcome back."],
+    "partner": ["Partner's here! Hooray."],
+    "best": ["My favourite hello. Welcome back!"]
+  },
+  "weekend": {
+    "new": [
+      "Weekend coding? Cosy!",
+      "Happy weekend!",
+      "A relaxed weekend build.",
+      "Weekend project time.",
+      "No rush, it's the weekend.",
+      "Saturday-Sunday vibes.",
+      "Tinkering for fun today?",
+      "Weekend snacks recommended.",
+      "Easy pace for the weekend.",
+      "Hello, weekend maker!",
+      "Side quest day!",
+      "Weekend mode: gentle."
+    ],
+    "buddy": ["Weekend with a buddy!"],
+    "partner": ["Weekend team-up!"],
+    "best": ["Weekends are better together."]
+  }
+}

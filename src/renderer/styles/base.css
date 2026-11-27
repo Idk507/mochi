@@ -1,0 +1,119 @@
+/* Tokens and page basics. Surfaces are opaque so text reads over any desktop. */
+:root {
+  --surface: #fffdfa;
+  --surface-2: #f4eef3;
+  --text: #2e2233;
+  --muted: #6b5d73;
+  --line: #5b4663;
+  --soft-line: #ddd0da;
+  --accent: #c23b6c;
+  --accent-soft: #ffe0ea;
+  --shadow: rgb(30 14 40 / 22%);
+  --waiting: #e08a00;
+  --error: #d6334c;
+  --working: #2674d9;
+  --thinking: #8a52d6;
+  --done: #1f9d63;
+  --idle: #8d8494;
+  --pet-height: 128px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #251d2d;
+    --surface-2: #342a3e;
+    --text: #f8f1f6;
+    --muted: #c3b4cb;
+    --line: #a58fb2;
+    --soft-line: #4b3d57;
+    --accent: #ff8fb3;
+    --accent-soft: #55283c;
+    --shadow: rgb(0 0 0 / 45%);
+    --waiting: #ffb534;
+    --error: #ff6b7f;
+    --working: #62a8ff;
+    --thinking: #bb8cff;
+    --done: #45d392;
+    --idle: #a99fb1;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  color: var(--text);
+  font:
+    13px/1.4 system-ui,
+    'Segoe UI',
+    Roboto,
+    Ubuntu,
+    sans-serif;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--working);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--idle);
+}
+
+[data-activity='waiting'] .dot {
+  background: var(--waiting);
+}
+
+[data-activity='error'] .dot {
+  background: var(--error);
+}
+
+[data-activity='working'] .dot {
+  background: var(--working);
+}
+
+[data-activity='thinking'] .dot {
+  background: var(--thinking);
+}
+
+[data-activity='done'] .dot {
+  background: var(--done);
+}

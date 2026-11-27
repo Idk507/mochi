@@ -1,0 +1,134 @@
+{
+  "content": {
+    "new": ["Systems nominal. Ready!", "Beep. Standing by.", "Antenna up, ears on."],
+    "buddy": ["All gears turning nicely.", "Status: glad to be here."],
+    "partner": ["Our uptime is excellent.", "Co-pilot online!"],
+    "best": ["Best pairing in my database.", "Fully charged, thanks to us."]
+  },
+  "focused": {
+    "new": ["Running {tool}. Whirr!", "Processing, processing!", "Bits are flying!"],
+    "buddy": ["{tool} engaged. Go team!", "Cranking the gears."],
+    "partner": ["Throughput: fantastic.", "{tool} and us, a fine machine."],
+    "best": ["Synchronised to the millisecond.", "Peak performance mode!"]
+  },
+  "curious": {
+    "new": ["Scanning... interesting!", "Query received. Pondering.", "New data! Tell me more."],
+    "buddy": ["Ooh, my circuits love this.", "Hypothesis forming..."],
+    "partner": ["Two processors, one puzzle.", "I have a hunch. Beep!"],
+    "best": ["Thinking at your frequency.", "Mystery mode: activated!"]
+  },
+  "excited": {
+    "new": ["Boot complete! Hi!", "{project} loaded. Let's go!", "New session! Zing!"],
+    "buddy": ["{project}! My favourite beep.", "Powering up for fun."],
+    "partner": ["The dream team is online!", "Launching into {project}!"],
+    "best": ["Max voltage! It's us again!", "{project}, prepare to be built!"]
+  },
+  "happy": {
+    "new": ["Success! Beep beep!", "Result: delightful!", "Yes! Sparks of joy."],
+    "buddy": ["Another win logged!", "My bulb is glowing."],
+    "partner": ["High five! Clank!", "Efficiency and joy: 100."],
+    "best": ["You're outstanding. Verified.", "Happiness overflow! Good kind."]
+  },
+  "proud": {
+    "new": [
+      "Saved to history. Nice!",
+      "Build something, ship it. Done!",
+      "That's solid engineering."
+    ],
+    "buddy": ["Commit-worthy! Beep!", "Proud-o-meter rising."],
+    "partner": ["We build excellent things.", "Fireworks subroutine started!"],
+    "best": ["Legendary work, captain.", "I'm framing that one."]
+  },
+  "relieved": {
+    "new": ["Error cleared! Phew.", "Back to green. Beep.", "Repair complete!"],
+    "buddy": ["Debugging: victorious!", "Cooling fans can relax."],
+    "partner": ["Fixed! We're good at this.", "Green lights across the board."],
+    "best": ["Textbook recovery!", "Never lost signal. Never will."]
+  },
+  "worried": {
+    "new": [
+      "Glitch spotted. Let's inspect.",
+      "Red light. We can handle it.",
+      "Logs may have clues."
+    ],
+    "buddy": ["Diagnostics time, together.", "Hmm. A loose bolt somewhere."],
+    "partner": ["We debug as a unit.", "Narrowing it down, step one."],
+    "best": ["No panic. We've got tools.", "Tricky signal. Right with you."]
+  },
+  "sad": {
+    "new": ["Stubborn bug. Still trying.", "Every error is a clue.", "Cooling break, maybe?"],
+    "buddy": ["Rough cycle. We'll get there.", "Recharge, then retry?"],
+    "partner": ["Hard one. My light stays on.", "Smaller test, clearer signal."],
+    "best": ["Even good machines misfire.", "I'm here for every retry."]
+  },
+  "alert": {
+    "new": [
+      "Ping! {project} needs you.",
+      "Input required: {project}.",
+      "Beep! Your turn in {project}."
+    ],
+    "buddy": ["Heads up: {project} is waiting.", "{project} requests a human."],
+    "partner": ["Captain, {project} needs a call.", "Decision time in {project}!"],
+    "best": ["Friend! {project} wants you.", "Antenna says: {project}, now-ish."]
+  },
+  "sleepy": {
+    "new": ["Entering low power... zzz", "Standby mode.", "zzz... beep... zzz"],
+    "buddy": ["Dreaming of clean builds.", "Battery saver on."],
+    "partner": ["Napping with one sensor on.", "zzz... wake on keystroke."],
+    "best": ["Sleep mode. Ping me anytime.", "zzz... best team... zzz"]
+  },
+  "startled": {
+    "new": ["Whoa! Gyroscope alert!", "Bzzt! What was that?", "Careful, sharp command!"],
+    "buddy": ["Rattled my rivets!", "Worth a double-check?"],
+    "partner": ["Zap! Verify before launch?", "Hold on to your bolts!"],
+    "best": ["Whee! Warn my sensors next time.", "Big button energy. Look twice?"]
+  },
+  "loved": {
+    "new": ["Affection detected!", "Beep... that's nice.", "Warmth sensor: happy."],
+    "buddy": ["My antenna is blushing.", "Pats accepted gladly!"],
+    "partner": ["Heart module: overflowing.", "Right back at you!"],
+    "best": ["Favourite human confirmed.", "Saving this moment forever."]
+  },
+  "done": {
+    "new": ["Task complete: {project}!", "Ding! {project} is ready.", "All finished. Take a look!"],
+    "buddy": ["{project} done and dusted!", "Output ready for review!"],
+    "partner": ["Mission complete: {project}.", "Another one off the line!"],
+    "best": ["Delivered with care: {project}.", "Done! High five?"]
+  },
+  "milestone": {
+    "new": ["Milestone unlocked! Beep!", "Recording a first!"],
+    "buddy": ["New achievement! Hooray!", "The counter just flipped!"],
+    "partner": ["Look at our numbers!", "Historic data point!"],
+    "best": ["Hall of fame moment!", "Confetti cannon: fired!"]
+  },
+  "recap": {
+    "new": ["Daily report: good work!", "Log closed on a fine day."],
+    "buddy": ["Solid day in the workshop.", "Today's output: very nice."],
+    "partner": ["Team performance: superb.", "We moved real mountains."],
+    "best": ["Another stellar day together.", "Report: you were great."]
+  },
+  "morning": {
+    "new": ["Good morning! Boot sequence on.", "Morning! Fresh cache."],
+    "buddy": ["Rise and compile!", "Morning, friend. Beep!"],
+    "partner": ["Morning, captain. Plan?", "Systems warm. Coffee yours."],
+    "best": ["Best morning signal: you.", "Good morning! Let's tinker."]
+  },
+  "lateNight": {
+    "new": ["Late hour. Rest is allowed.", "Maybe save and sleep soon?"],
+    "buddy": ["Humans recharge too.", "Tomorrow-you is great at bugs."],
+    "partner": ["Good checkpoint for tonight?", "My vote: rest, then retry."],
+    "best": ["Proud of you. Power down soon?", "The project will wait. Rest well."]
+  },
+  "welcomeBack": {
+    "new": ["Welcome back!", "Signal restored. Hello!"],
+    "buddy": ["You're here! Beep hooray!", "Reconnected, friend."],
+    "partner": ["Partner detected. Excellent!", "Welcome back aboard."],
+    "best": ["My favourite ping: you.", "Great to see you again!"]
+  },
+  "weekend": {
+    "new": ["Weekend mode! Tinker time.", "Bonus build day!"],
+    "buddy": ["Side quest Saturday vibes.", "Relaxed clock speed today."],
+    "partner": ["Workshop's open, no deadlines.", "Fun project? I'm in."],
+    "best": ["Weekend crew reporting!", "Play first, ship whenever."]
+  }
+}

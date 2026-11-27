@@ -1,0 +1,101 @@
+/* Panel settings and the pet switcher. */
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.row-label {
+  flex: 1;
+}
+
+label.row .row-label {
+  flex: 0 0 56px;
+}
+
+label.row input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+label.row output {
+  flex: 0 0 38px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.toggle,
+#hide-pet {
+  padding: 5px 12px;
+  border: 1.5px solid var(--soft-line);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.row > .toggle:first-child,
+.row > .toggle:first-child + .toggle:last-child {
+  flex: 1;
+}
+
+.row-label + .toggle,
+.row-label + .toggle + .toggle {
+  flex: 0 0 56px;
+}
+
+.toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+#pets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pet-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.pet-choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pet-preview {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+.pet-preview-missing {
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pet-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#hide-pet {
+  width: 100%;
+}

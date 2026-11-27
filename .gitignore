@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+release/
+coverage/
+*.log
+.env*
+# The built hook and CLI must ship with the plugin
+!plugin/dist/
+!plugin/dist/hook.js
+!plugin/dist/cli.js

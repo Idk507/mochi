@@ -1,0 +1,40 @@
+/* The main process picks the pet's corner from where it sits on screen. Default: bottom right. */
+body[data-x='left'] #stack {
+  right: auto;
+  left: 8px;
+  align-items: flex-start;
+}
+
+body[data-x='left'] #bubble::after {
+  right: auto;
+  left: 30px;
+}
+
+body[data-x='left'] #panel {
+  right: auto;
+  left: 8px;
+}
+
+/* Reversed column: pet first, then the chip, then the bubble below it. */
+body[data-y='top'] #stack {
+  top: 4px;
+  bottom: auto;
+  flex-direction: column-reverse;
+}
+
+body[data-y='top'] #bubble {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* The tail points up at the pet. */
+body[data-y='top'] #bubble::after {
+  top: -7px;
+  bottom: auto;
+  border-width: 2px 0 0 2px;
+}
+
+body[data-y='top'] #panel {
+  top: min(calc(var(--pet-height) + 10px), calc(100% - 300px));
+  bottom: auto;
+}

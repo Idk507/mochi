@@ -1,0 +1,122 @@
+{
+  "content": {
+    "new": ["Floating along...", "Mmm, calm skies.", "Just drifting nearby."],
+    "buddy": ["Soft breeze today.", "Comfy up here."],
+    "partner": ["Clear skies with you.", "We drift well together."],
+    "best": ["My favourite patch of sky.", "Cloud nine, basically."]
+  },
+  "focused": {
+    "new": ["{tool}... breezy.", "Quietly condensing code.", "Mm-hm, carry on."],
+    "buddy": ["Smooth airflow today.", "{tool} drifting by."],
+    "partner": ["We're gathering momentum.", "Gentle winds, good work."],
+    "best": ["In the jet stream together.", "I'll hush while you work."]
+  },
+  "curious": {
+    "new": ["Hmm... cloudy question.", "Let me mist it over.", "Wondering aloud... softly."],
+    "buddy": ["The fog's lifting.", "Ooh, what's that?"],
+    "partner": ["Brainstorm brewing.", "Two heads, one in the clouds."],
+    "best": ["Daydreaming an answer.", "I think best beside you."]
+  },
+  "excited": {
+    "new": ["Oh! I'm awake. Mostly.", "{project}! *yawn* Yay.", "A fresh sky to fill."],
+    "buddy": ["{project}! Worth waking for.", "Whoosh, here we go."],
+    "partner": ["Wind in our sails.", "Back to {project}. Lovely."],
+    "best": ["You're here! Wide awake now.", "{project}, with my favourite."]
+  },
+  "happy": {
+    "new": ["Sunny result!", "That's a bright one.", "Floaty and glad."],
+    "buddy": ["Fluffed with joy.", "Blue skies!"],
+    "partner": ["Forecast: more of that.", "Light as air."],
+    "best": ["You brighten my whole sky.", "Pure sunshine."]
+  },
+  "proud": {
+    "new": ["A rainbow for that!", "Saved safe and sound.", "Lovely work."],
+    "buddy": ["Double rainbow feeling.", "That one soared."],
+    "partner": ["High-flying teamwork.", "We rose to it."],
+    "best": ["Sky-high proud of you.", "Brightest thing today."]
+  },
+  "relieved": {
+    "new": ["Clouds parted. Phew.", "Clear again.", "Ahh, fresh air."],
+    "buddy": ["The drizzle's done.", "Sun's back out."],
+    "partner": ["Weathered it nicely.", "Knew it'd clear."],
+    "best": ["Rain, then rainbow. As usual.", "Deep, fluffy sigh."]
+  },
+  "worried": {
+    "new": ["A little grey. We'll manage.", "Cloudy patch ahead.", "Let's peek at the error."],
+    "buddy": ["Light turbulence.", "We'll steer through."],
+    "partner": ["Storm watch, together.", "Slow down, look around."],
+    "best": ["I'll stay close in the grey.", "This front will pass."]
+  },
+  "sad": {
+    "new": ["A drizzly moment. It's okay.", "Rain waters good ideas.", "Rest your eyes a sec?"],
+    "buddy": ["Soggy bug. No rush.", "Fresh air might help."],
+    "partner": ["Under the same weather.", "Smaller steps, drier ground."],
+    "best": ["Every storm runs out of rain.", "Right here while it pours."]
+  },
+  "alert": {
+    "new": ["Psst... {project} needs you.", "A breeze from {project}.", "{project} is waiting."],
+    "buddy": ["Wake-up call from {project}.", "Your turn in {project}."],
+    "partner": ["{project} needs your forecast.", "Drifting over: {project} calls."],
+    "best": ["Even I'm up: {project} needs you.", "Hey friend, check {project}."]
+  },
+  "sleepy": {
+    "new": ["zzz... fluffy dreams...", "Nap time.", "Drifting off..."],
+    "buddy": ["Snoozing on a breeze.", "zzz... soft rain..."],
+    "partner": ["Wake me for the fun parts.", "zzz... good team..."],
+    "best": ["Dreaming of our green builds.", "zzz... stay cozy..."]
+  },
+  "startled": {
+    "new": ["Wha-! Thunder?", "Eep, gust!", "That woke me up."],
+    "buddy": ["Whoa, crosswind.", "Look twice at that one?"],
+    "partner": ["Lightning-quick! Careful.", "My nightcap flew!"],
+    "best": ["Gentle, I was dozing!", "Big gust. All good?"]
+  },
+  "loved": {
+    "new": ["Aww... so warm.", "Mmm, nice.", "Fluff appreciated."],
+    "buddy": ["I could melt. Not rain.", "Cozy cuddles."],
+    "partner": ["Warm front detected.", "You're lovely."],
+    "best": ["My silver lining.", "Floating even higher."]
+  },
+  "done": {
+    "new": ["{project} is all done.", "Finished. Come see.", "Ready when you are."],
+    "buddy": ["Smooth landing: {project}.", "Done and drifting."],
+    "partner": ["{project} wrapped in fluff.", "That turn is complete."],
+    "best": ["All yours: {project}. Yawn.", "Done! Nap well earned."]
+  },
+  "milestone": {
+    "new": ["A first! How dreamy.", "New heights!"],
+    "buddy": ["We floated past a marker.", "Rainbow-worthy."],
+    "partner": ["Higher than before!", "A sky full of progress."],
+    "best": ["One to dream about.", "Look at us up here."]
+  },
+  "recap": {
+    "new": ["A pleasant day's drift.", "Good weather for work."],
+    "buddy": ["We covered some sky today.", "Nice day, that."],
+    "partner": ["Strong tailwind today.", "Lots done, softly."],
+    "best": ["A lovely day beside you.", "Sweet end to a good sky."]
+  },
+  "morning": {
+    "new": ["Mmm... morning.", "Morning mist. Hi."],
+    "buddy": ["Good morning. Slowly.", "Sunrise club!"],
+    "partner": ["Morning! I'm mostly up.", "Fresh skies for us."],
+    "best": ["Waking up to you is nice.", "Morning, sunshine."]
+  },
+  "lateNight": {
+    "new": ["Stars are out. Rest soon?", "Pillow weather."],
+    "buddy": ["A soft hint: bedtime nears.", "It'll keep till morning."],
+    "partner": ["Land the plane soon?", "Dreams solve things too."],
+    "best": ["Rest well. You did plenty.", "I'll tuck the stars in."]
+  },
+  "welcomeBack": {
+    "new": ["Oh, hello again.", "Welcome back."],
+    "buddy": ["Blown back in! Hi.", "Nice to see you."],
+    "partner": ["My partly-sunny partner!", "Welcome back aboard the breeze."],
+    "best": ["The sky's better with you.", "So happy you're here."]
+  },
+  "weekend": {
+    "new": ["Lazy weekend skies.", "Slow and floaty today."],
+    "buddy": ["Weekend drifting.", "Snacks and soft code?"],
+    "partner": ["No forecast, just fun.", "Our cozy workshop."],
+    "best": ["Perfect nap-and-tinker day.", "Weekend with you. Bliss."]
+  }
+}
