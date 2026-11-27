@@ -39,7 +39,7 @@
   - `POST /events` → validate `PetEvent` (zod) → `SessionTracker` + `EmotionEngine`.
   - `GET /status` → sessions, mood, bond, current pet.
   - `POST /command` → `{ cmd, arg? }` with `cmd` one of `wake`, `tuck`, `toggle`, `switch`,
-    `quiet`, `focus`, `set`, `stop` (see `core/protocol.ts`).
+    `quiet`, `focus`, `set`, `timer`, `stop` (see `core/protocol.ts`).
   - Requests with an `Origin` header or a non-loopback `Host` are rejected.
 - `controller.ts` (no Electron, testable): holds the brain and settings, ticks every 1 s.
 - `persistence.ts`: debounce-saves `state.json`.
@@ -66,7 +66,7 @@
 
 ### 2.5 CLI — `src/cli/`
 `mochi start | stop | status | wake | tuck | toggle | switch <id> | quiet | focus | set key=value
-| doctor [--pet <id>] | simulate [fixture] | statusline | help`
+| timer [minutes|off] | wear <item> | doctor [--pet <id>] | simulate [fixture] | statusline | help`
 - `doctor` checks: Node version, data folder writable, daemon reachable, plugin files and built
   hook, and optionally one pet pack.
 

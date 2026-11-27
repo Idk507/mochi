@@ -2,6 +2,7 @@
 import type { PetAssets, Rect } from '../../core/ipc';
 import type { PetViewState } from '../../core/types';
 import { createAnimator } from '../animator';
+import { accessoryBlocks } from '../logic/accessories';
 import { createDirector, isCalmWait, type Scene } from '../logic/director';
 import { scaleWithin } from '../logic/regions';
 import { displaySize } from '../logic/scale';
@@ -34,6 +35,37 @@ export function createPet(onResize: () => void) {
     },
   });
 
+  let worn = '';
+  /** Dresses the sprite; redraws only when the outfit or the pet changes. */
+  function dress(): void {
+    const item = view?.outfit ?? null;
+    const key = `${item}:${loads}`;
+    if (!assets || !sheet || key === worn) return;
+    worn = key;
+    const { frame } = assets.manifest;
+    const loaded = sheet;
+    animator.setDecorator(
+      item &&
+        ((context, cell) => {
+          const head = loaded.head(cell);
+          if (!head) return;
+          const sx = context.canvas.width / frame.width;
+          const sy = context.canvas.height / frame.height;
+          for (const block of accessoryBlocks(item, head)) {
+            const x = Math.round(block.x * sx);
+            const y = Math.round(block.y * sy);
+            context.fillStyle = block.color;
+            context.fillRect(
+              x,
+              y,
+              Math.round((block.x + block.width) * sx) - x,
+              Math.round((block.y + block.height) * sy) - y,
+            );
+          }
+        }),
+    );
+  }
+
   function direct(): void {
     const current = scene();
     if (!current || !sheet) return;
@@ -57,6 +89,7 @@ export function createPet(onResize: () => void) {
     const mood = view ? `, feeling ${view.emotion}` : '';
     button.setAttribute('aria-label', `${name}${mood}. Enter opens the panel, P pets.`);
     layout();
+    dress();
     direct();
   }
 

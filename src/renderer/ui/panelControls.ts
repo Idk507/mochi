@@ -2,12 +2,15 @@
 import type { Command } from '../../core/protocol';
 import type { PetViewState } from '../../core/types';
 import {
+  flagCommand,
   hideCommand,
   modeCommand,
   notificationsCommand,
   OPACITY_RANGE,
+  outfitCommand,
   rangeCommand,
   SIZE_RANGE,
+  timerCommand,
 } from '../logic/commands';
 import { byId, setText } from './dom';
 
@@ -33,6 +36,46 @@ export function createPanelControls(send: (command: Command) => Promise<boolean>
     button.addEventListener('click', () => void send(notificationsCommand(enabled)));
   }
   byId('hide-pet').addEventListener('click', () => void send(hideCommand));
+
+  const sounds = byId<HTMLButtonElement>('toggle-sounds');
+  const effects = byId<HTMLButtonElement>('toggle-effects');
+  for (const [button, key] of [
+    [sounds, 'sounds'],
+    [effects, 'effects'],
+  ] as const) {
+    button.addEventListener('click', () => {
+      if (view) void send(flagCommand(key, !view[key]));
+    });
+  }
+  const timer = byId<HTMLButtonElement>('toggle-timer');
+  timer.addEventListener('click', () => {
+    if (view) void send(timerCommand(view.timer !== null));
+  });
+  const outfit = byId<HTMLSelectElement>('outfit');
+  outfit.addEventListener('change', () => void send(outfitCommand(outfit.value)));
+  let listed = '';
+
+  /** Rebuilt only when something unlocks, so an open list is not reset under the cursor. */
+  function showWardrobe(next: PetViewState): void {
+    const key = next.wardrobe.map((item) => `${item.id}:${item.unlocked}`).join();
+    if (key !== listed) {
+      listed = key;
+      const option = (value: string, label: string, disabled = false) =>
+        Object.assign(document.createElement('option'), { value, textContent: label, disabled });
+      outfit.replaceChildren(
+        option('auto', 'Surprise me (seasonal)'),
+        option('none', 'Nothing'),
+        ...next.wardrobe.map((item) =>
+          option(
+            item.id,
+            item.unlocked ? item.name : `${item.name} (locked: ${item.hint})`,
+            !item.unlocked,
+          ),
+        ),
+      );
+    }
+    outfit.value = next.outfitChoice;
+  }
 
   function slider(id: string, key: 'scale' | 'opacity') {
     const input = byId<HTMLInputElement>(id);
@@ -65,6 +108,11 @@ export function createPanelControls(send: (command: Command) => Promise<boolean>
       focus.setAttribute('aria-pressed', String(next.focus));
       notifyOn.setAttribute('aria-pressed', String(next.osNotifications));
       notifyOff.setAttribute('aria-pressed', String(!next.osNotifications));
+      sounds.setAttribute('aria-pressed', String(next.sounds));
+      effects.setAttribute('aria-pressed', String(next.effects));
+      timer.setAttribute('aria-pressed', String(next.timer !== null));
+      setText(timer, next.timer ? 'Stop focus timer' : 'Start 25 min focus');
+      showWardrobe(next);
       setSize(next.scale);
       setOpacity(next.opacity);
     },

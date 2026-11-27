@@ -380,5 +380,25 @@
     "buddy": ["Weekend with a buddy!"],
     "partner": ["Weekend team-up!"],
     "best": ["Weekends are better together."]
+  },
+  "timerStart": {
+    "new": [
+      "Focus time. I am right here.",
+      "Headphones on. Let's go.",
+      "Cosy focus starts now.",
+      "One thing at a time. Ready?",
+      "I'll keep the time for you.",
+      "Settling in with you."
+    ]
+  },
+  "timerDone": {
+    "new": [
+      "Time! That was lovely focus.",
+      "Done! Stretch if you like.",
+      "Focus complete. Nice one!",
+      "Ding! You did it.",
+      "That's a wrap. Water break?",
+      "Timer finished. High five!"
+    ]
   }
 }

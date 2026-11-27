@@ -55,3 +55,9 @@ export function chipDescription(
   if (sessions > 1) parts.push(`${sessions} sessions`);
   return `${parts.join('. ')}. Open the panel`;
 }
+
+/** "24:59" until the focus timer ends; never negative. */
+export function countdownText(endsAt: number, now: number): string {
+  const left = Math.max(0, Math.ceil((endsAt - now) / 1000));
+  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+}

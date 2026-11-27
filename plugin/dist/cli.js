@@ -2534,6 +2534,7 @@ var COMMANDS = [
   "quiet",
   "focus",
   "set",
+  "timer",
   "stop"
 ];
 var commandSchema = strictObject({
@@ -2734,6 +2735,40 @@ function checkSheet(pack, width, height) {
   return problems;
 }
 
+// src/core/wardrobe.ts
+var ITEM_IDS = [
+  "headphones",
+  "beanie",
+  "flower",
+  "party-hat",
+  "halo",
+  "wizard-hat",
+  "crown"
+];
+var OUTFIT_CHOICES = ["auto", "none", ...ITEM_IDS];
+var milestone = (id) => (progress) => progress.milestones.includes(id);
+var ITEMS = {
+  headphones: { name: "Headphones", hint: "Yours from day one", earned: () => true },
+  beanie: { name: "Cosy beanie", hint: "Yours from day one", earned: () => true },
+  flower: { name: "Little flower", hint: "Become buddies", earned: (p) => p.bond >= 20 },
+  "party-hat": {
+    name: "Party hat",
+    hint: "First commit together",
+    earned: milestone("first_commit")
+  },
+  halo: {
+    name: "Comeback halo",
+    hint: "Turn three failures green",
+    earned: milestone("green_after_fails")
+  },
+  "wizard-hat": {
+    name: "Wizard hat",
+    hint: "100 passing test runs",
+    earned: milestone("tests_100")
+  },
+  crown: { name: "Tiny crown", hint: "Become best friends", earned: (p) => p.bond >= 80 }
+};
+
 // src/cli/io.ts
 var EXIT = { ok: 0, failed: 1, usage: 2 };
 
@@ -2745,11 +2780,21 @@ var SETTING_KEYS = [
   "autoStart",
   "osNotifications",
   "launchAtLogin",
-  "userName"
+  "userName",
+  "sounds",
+  "effects",
+  "outfit"
 ];
 function parseControl(name, args) {
   const [first, ...rest] = args;
   switch (name) {
+    case "timer": {
+      if (first === void 0) return { command: { cmd: name } };
+      const value = first.toLowerCase();
+      return rest.length === 0 && /^(off|[0-9]{1,3})$/.test(value) ? { command: { cmd: name, arg: value } } : { usage: "mochi timer [minutes|off]" };
+    }
+    case "wear":
+      return first && rest.length === 0 && OUTFIT_CHOICES.includes(first) ? { command: { cmd: "set", arg: `outfit=${first}` } } : { usage: `mochi wear <${OUTFIT_CHOICES.join("|")}>` };
     case "switch":
       return first && rest.length === 0 && PET_ID_PATTERN.test(first) ? { command: { cmd: name, arg: first } } : { usage: 'mochi switch <id>   (lowercase letters, digits and "-")' };
     case "quiet":
@@ -3026,8 +3071,11 @@ Usage: mochi <command>
   switch <id>           Change pet
   quiet [on|off]        Silence speech bubbles (no argument toggles)
   focus [on|off]        Focus mode (no argument toggles)
+  timer [minutes|off]   Focus timer (25 minutes by default)
+  wear <item|auto|none> Dress the pet: headphones, beanie, flower, party-hat,
+                        halo, wizard-hat, crown
   set key=value         scale, opacity, anchor, autoStart, osNotifications,
-                        launchAtLogin, userName
+                        launchAtLogin, userName, sounds, effects, outfit
   doctor [--pet <id>]   Check the setup, and optionally a pet pack
   simulate [fixture]    Replay sample hook events into the app
   statusline            One-line pet for Claude Code's status line
@@ -3996,7 +4044,9 @@ async function dispatch(name, args, io) {
     case "switch":
     case "quiet":
     case "focus":
-    case "set": {
+    case "set":
+    case "timer":
+    case "wear": {
       const parsed = parseControl(name, args);
       if ("command" in parsed) return runControl(io, parsed.command);
       io.err(`Usage: ${parsed.usage}`);

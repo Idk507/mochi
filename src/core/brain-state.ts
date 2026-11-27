@@ -6,7 +6,7 @@ import { baselineFor, clampMood, decayMood } from './emotion/mood';
 import type { Pulse } from './emotion/pulse';
 import type { PersistedBrain } from './persisted';
 import type { Voice } from './speech';
-import type { BrainContext, Mood } from './types';
+import type { BrainContext, FocusTimer, Mood } from './types';
 
 export type BrainData = Readonly<{
   /** Everything that survives a restart. */
@@ -22,6 +22,8 @@ export type BrainData = Readonly<{
   recentFails: readonly number[];
   sessions: Sessions;
   voice: Omit<Voice, 'recentLines'>;
+  /** Not saved: a restart simply ends it. */
+  timer: FocusTimer | null;
 }>;
 
 export function awakeBaseline(ctx: BrainContext): Mood {
@@ -60,6 +62,7 @@ export function newBrain(persisted: PersistedBrain | null, ctx: BrainContext): B
     recentFails: [],
     sessions: new Map(),
     voice: { bubble: null, lastSpokeAt: null, seq: 0 },
+    timer: null,
   };
 }
 

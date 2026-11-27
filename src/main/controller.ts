@@ -172,6 +172,11 @@ export function createController(deps: ControllerDeps, initial: StateFile | null
           push(true);
         }
         if (plan.patch) updateSettings(plan.patch);
+        if (plan.timer !== undefined) {
+          brain =
+            plan.timer > 0 ? api.startTimer(brain, plan.timer, context()) : api.stopTimer(brain);
+          push();
+        }
         if (plan.quit) host.quit();
         return { ok: plan.ok, message: plan.message };
       } catch (error) {

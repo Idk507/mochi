@@ -31,6 +31,12 @@ export function view(changes: Partial<PetViewState> = {}): PetViewState {
     quiet: false,
     focus: false,
     osNotifications: false,
+    sounds: false,
+    effects: true,
+    outfit: null,
+    outfitChoice: 'auto',
+    wardrobe: [],
+    timer: null,
     ...changes,
   };
 }

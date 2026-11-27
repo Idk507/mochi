@@ -1,4 +1,5 @@
 // Turns a command into a settings change and a reply. Pure.
+import { FOCUS_TIMER } from '../core/config';
 import type { Command, CommandResponse } from '../core/protocol';
 import { settingsSchema, type Settings } from '../core/settings';
 
@@ -10,11 +11,19 @@ export const SETTABLE_KEYS = [
   'osNotifications',
   'launchAtLogin',
   'userName',
+  'sounds',
+  'effects',
+  'outfit',
 ] as const;
 
 type SettableKey = (typeof SETTABLE_KEYS)[number];
 
-export type CommandPlan = CommandResponse & { patch?: Partial<Settings>; quit?: boolean };
+export type CommandPlan = CommandResponse & {
+  patch?: Partial<Settings>;
+  quit?: boolean;
+  /** Minutes to count down; 0 stops the timer. */
+  timer?: number;
+};
 
 const fail = (message: string): CommandPlan => ({ ok: false, message });
 const done = (message: string, patch: Partial<Settings>): CommandPlan => ({
@@ -35,7 +44,7 @@ function parseFlag(value: string): boolean | undefined {
 function parseValue(key: SettableKey, raw: string): unknown {
   if (key === 'userName') return raw.trim();
   const value = raw.trim();
-  if (key === 'anchor') return value;
+  if (key === 'anchor' || key === 'outfit') return value;
   if (key === 'scale' || key === 'opacity') return value === '' ? undefined : Number(value);
   return parseFlag(value);
 }
@@ -68,6 +77,15 @@ function planMode(mode: 'quiet' | 'focus', arg: string | undefined, now: boolean
   return done(`${label} mode ${next ? 'on' : 'off'}.`, { [mode]: next });
 }
 
+function planTimer(arg: string | undefined): CommandPlan {
+  if (arg === 'off') return { ok: true, message: 'Focus timer stopped.', timer: 0 };
+  const minutes = arg === undefined || arg === '' ? FOCUS_TIMER.defaultMinutes : Number(arg);
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > FOCUS_TIMER.maxMinutes) {
+    return fail(`Use timer <1-${FOCUS_TIMER.maxMinutes} minutes> or timer off.`);
+  }
+  return { ok: true, message: `Focus timer: ${minutes} min.`, timer: minutes };
+}
+
 export function planCommand(
   { cmd, arg }: Command,
   settings: Settings,
@@ -89,6 +107,8 @@ export function planCommand(
       return done(`Switched to ${arg}.`, { petId: arg });
     case 'set':
       return planSet(arg ?? '', settings);
+    case 'timer':
+      return planTimer(arg);
     case 'stop':
       return { ok: true, message: 'Mochi is going to sleep. Bye!', quit: true };
   }

@@ -1,5 +1,6 @@
 // User settings, persisted in state.json.
 import * as z from 'zod/mini';
+import { OUTFIT_CHOICES } from './wardrobe';
 
 /** The window corner the pet sits in. */
 export const CORNERS = ['bottom-right', 'bottom-left', 'top-right', 'top-left'] as const;
@@ -21,6 +22,12 @@ export const settingsSchema = z.object({
   windowPosition: z.nullable(z.object({ x: z.int(), y: z.int() })),
   /** Pet corner while `anchor` is "free", chosen after each drag. */
   windowCorner: z.enum(CORNERS),
+  // Added later, so older state files get the default instead of being rejected.
+  /** Little synthesized chirps. Off until asked for. */
+  sounds: z._default(z.boolean(), false),
+  /** Confetti, hearts and rain around the pet. */
+  effects: z._default(z.boolean(), true),
+  outfit: z._default(z.enum(OUTFIT_CHOICES), 'auto'),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -41,4 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   userName: '',
   windowPosition: null,
   windowCorner: 'bottom-right',
+  sounds: false,
+  effects: true,
+  outfit: 'auto',
 };

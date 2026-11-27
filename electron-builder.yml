@@ -15,8 +15,8 @@ extraResources:
 icon: build/icon.png
 npmRebuild: false
 extraMetadata:
-  # The .deb target requires a homepage. Placeholder until the project has one.
-  homepage: https://mochi.invalid
+  # The .deb target requires a homepage.
+  homepage: https://github.com/Idk507/mochi
 win:
   target: nsis
 nsis:

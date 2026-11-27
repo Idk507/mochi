@@ -1,6 +1,12 @@
 // Status chip: activity dot, headline, todo ring and session count.
 import type { PetViewState } from '../../core/types';
-import { ACTIVITY_LABELS, chipDescription, todoFraction, todoText } from '../logic/format';
+import {
+  ACTIVITY_LABELS,
+  chipDescription,
+  countdownText,
+  todoFraction,
+  todoText,
+} from '../logic/format';
 import { byId, setText } from './dom';
 
 export function createChip(onOpen: () => void) {
@@ -10,6 +16,10 @@ export function createChip(onOpen: () => void) {
   const progress = byId<SVGCircleElement>('chip-ring');
   const todoLabel = byId('chip-todo-text');
   const count = byId('chip-count');
+  const timer = byId('chip-timer');
+  let clock: ReturnType<typeof setInterval> | undefined;
+  let endsAt = 0;
+  const showTime = () => setText(timer, `Focus ${countdownText(endsAt, Date.now())}`);
 
   root.addEventListener('click', onOpen);
 
@@ -19,8 +29,17 @@ export function createChip(onOpen: () => void) {
     update(view: PetViewState): void {
       const sessions = view.sessions.length;
       const todo = view.todo && view.todo.total > 0 ? view.todo : null;
-      root.hidden = !view.headline && !todo && sessions < 2;
+      root.hidden = !view.headline && !todo && !view.timer && sessions < 2;
+      timer.hidden = !view.timer;
+      clearInterval(clock);
+      if (view.timer) {
+        endsAt = view.timer.endsAt;
+        showTime();
+        clock = setInterval(showTime, 1000);
+      }
       root.dataset['activity'] = view.activity;
+      // With only a timer running, the countdown is the whole message.
+      headline.hidden = !view.headline && view.timer !== null;
       setText(headline, view.headline ?? ACTIVITY_LABELS[view.activity]);
       headline.title = headline.textContent ?? '';
       ring.hidden = !todo;

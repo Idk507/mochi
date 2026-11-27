@@ -21,7 +21,8 @@ Claude Code ──hooks──▶ hook client ──127.0.0.1 + token──▶ Mo
 
 ## Quick start
 
-You need Node.js 22.12 or newer. In the project folder:
+You need Node.js 22.12 or newer. Get the code with
+`git clone https://github.com/Idk507/mochi`, then in the project folder:
 
 ```
 npm install
@@ -57,6 +58,8 @@ More in [plugin/README.md](plugin/README.md). To try the pet without Claude Code
 | `/mochi:pet status` | Mood, bond level and active sessions |
 | `/mochi:pet switch <id>` | Change pet |
 | `/mochi:pet quiet` / `focus` | Fewer speech bubbles |
+| `/mochi:pet timer 25` | Start a focus timer (`timer off` stops it) |
+| `/mochi:pet wear party-hat` | Dress the pet (`auto` or `none` too) |
 | `/mochi:hatch-pet <description>` | Create a new custom pet |
 
 ## Using the pet
@@ -64,6 +67,29 @@ More in [plugin/README.md](plugin/README.md). To try the pet without Claude Code
 - Click for a happy hop and the session panel; double-click to pet it; drag it anywhere.
 - Tray menu or panel: quiet and focus modes, size, opacity, notifications, pet switcher.
 - Terminal: `npm link` once, then `mochi status`, `mochi doctor`, `mochi help`.
+
+## Changing the pet
+
+- **Panel:** click the pet, scroll to **Pets** and pick one.
+- **Tray menu:** choose from the pet submenu.
+- **Terminal:** `node plugin/dist/cli.js switch bolt` (or `mochi switch bolt` after `npm link`).
+- **Claude Code:** `/mochi:pet switch bolt`.
+- **Your own:** `/mochi:hatch-pet a sleepy cloud who likes Rust` makes a new pet in
+  `.mochi/pets` in your home folder. See `docs/PET_PACK_SPEC.md` to draw one by hand.
+
+Built in: `mochi`, `bolt`, `sprout`, `pebble`, `nimbus`, `ember`.
+
+## Delights
+
+- **Wardrobe:** headphones and a beanie from day one. Earn the rest: flower (buddies), party hat
+  (first commit), comeback halo (turn three failures green), wizard hat (100 passing test runs),
+  tiny crown (best friends). Nothing earned is ever taken away. `auto` wears a beanie from
+  December to February and headphones during a focus timer.
+- **Focus timer:** a countdown beside the pet, which keeps small talk quiet and cheers at the end.
+- **Effects:** confetti for commits and finished timers, hearts when petted, sparkles for a
+  recovery, a little rain cloud after repeated failures. Off in focus mode and reduced motion.
+- **Sounds:** optional synthesized chirps for "needs you", "done" and the timer. Off by default;
+  turn on in the panel or with `mochi set sounds=on`.
 
 ## Privacy
 

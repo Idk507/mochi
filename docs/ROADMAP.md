@@ -91,6 +91,12 @@ without editing settings by hand.
 - [ ] `/mochi:hatch-pet` skill _(template tested, not run inside Claude Code)_
 - [x] Bond-level unlocks; milestones; daily recap bubble; time-of-day behaviour
 
+## Phase 6b — Delight
+- [x] Wardrobe (7 accessories, unlock rules, panel and CLI)
+- [x] Focus timer
+- [x] Particle effects
+- [ ] Optional sounds _(written; not listened to)_
+
 ## Phase 7 — Release
 - [ ] electron-builder installers (Windows, macOS, Linux), auto-start on login (opt-in) _(configured)_
 - [ ] README with GIF demo, architecture diagram, privacy section _(no GIF yet)_

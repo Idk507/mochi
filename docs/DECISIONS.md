@@ -69,3 +69,11 @@ Append a new entry whenever a significant technical choice is made or changed. N
   delivered 0/60 at 150 ms and 60/60 at 2 s. Node's startup alone can exceed 150 ms.
 - **Cost:** if the app crashed and left `daemon.json` behind, a hook process can linger up to 2 s.
   `SessionEnd` can still be lost on a busy machine; the session then times out on its own.
+
+### D12 — Delight features drawn and synthesized at run time
+- **Date:** 2026-11-28 (user asked for creative features)
+- **Decision:** accessories are pixel blocks placed on a head found in each frame; effects are
+  small canvas particles; sounds are oscillator tunes. No new assets or dependencies.
+- **Why:** works with every pet pack, including hatched ones, and stays original.
+- **Rules:** earned items are never removed; effects off in focus mode and reduced motion; sounds
+  off by default and in quiet mode; the particle loop stops when nothing is in the air.

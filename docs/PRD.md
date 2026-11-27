@@ -63,6 +63,18 @@ ever getting in the way.
 | C3 | `/hatch-pet` skill: generate a new pet (pixel sprite sheet via code + personality + lines) | P2 |
 | C4 | Size, opacity, and position-anchor settings | P1 |
 
+### 4.4 Delight
+
+| ID | Feature | Priority |
+|---|---|---|
+| D1 | Wardrobe of original accessories, earned through bond and milestones, never taken away | P2 |
+| D2 | Focus timer kept with the pet; stopping early has no consequence | P2 |
+| D3 | Particle effects for commits, petting, recovery and sympathy | P2 |
+| D4 | Optional synthesized chirps, off by default, silent in quiet mode | P2 |
+
+Ideas not yet built: a daily diary page, a shareable "postcard" of the day, pets that visit
+each other when several sessions run, seasonal scenery, a gentle roam mode, a pet pack gallery.
+
 ## 5. Non-goals (v1)
 
 - No cloud backend, accounts, or telemetry.

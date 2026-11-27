@@ -10,6 +10,8 @@ export type BrainApi = Pick<
   | 'deriveView'
   | 'dismissBubble'
   | 'toPersisted'
+  | 'startTimer'
+  | 'stopTimer'
 >;
 
 export type BrainState = Brain.BrainState;

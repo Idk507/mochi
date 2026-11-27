@@ -2526,6 +2526,7 @@ var COMMANDS = [
   "quiet",
   "focus",
   "set",
+  "timer",
   "stop"
 ];
 var commandSchema = strictObject({

@@ -98,4 +98,6 @@ export const UI = {
   saveDebounceMs: 2 * SECOND,
 } as const;
 
+export const FOCUS_TIMER = { defaultMinutes: 25, maxMinutes: 180 } as const;
+
 export const LOG = { maxBytes: 1024 * 1024, files: 3 } as const;

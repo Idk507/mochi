@@ -33,7 +33,9 @@ async function dispatch(name: string, args: string[], io: Io): Promise<number> {
     case 'switch':
     case 'quiet':
     case 'focus':
-    case 'set': {
+    case 'set':
+    case 'timer':
+    case 'wear': {
       const parsed = parseControl(name, args);
       if ('command' in parsed) return runControl(io, parsed.command);
       io.err(`Usage: ${parsed.usage}`);

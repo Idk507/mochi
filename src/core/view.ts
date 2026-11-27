@@ -2,9 +2,11 @@
 import { isWaitingCalm, sessionViews } from './activity/tracker';
 import { bondView } from './bond';
 import { isAsleep, type BrainData } from './brain-state';
+import { localTime } from './clock';
 import { deriveEmotion } from './emotion/label';
 import { allowedByMode } from './speech';
 import type { ActivityState, BrainContext, PetViewState, SessionView } from './types';
+import { chooseOutfit, wardrobe } from './wardrobe';
 
 const TITLES: Record<Exclude<ActivityState, 'idle'>, string> = {
   waiting: 'Needs you',
@@ -31,6 +33,8 @@ export function viewOf(brain: BrainData, ctx: BrainContext): PetViewState {
   const sessions = sessionViews(brain.sessions, now);
   const bond = bondView(saved.bond);
   const bubble = brain.voice.bubble;
+  const items = wardrobe({ bond: saved.bond, milestones: saved.milestones });
+  const month = Number(localTime(now, ctx.utcOffsetMinutes).day.slice(5, 7));
   return {
     emotion: deriveEmotion({
       activities: sessions.map((session) => session.activity),
@@ -56,5 +60,11 @@ export function viewOf(brain: BrainData, ctx: BrainContext): PetViewState {
     quiet: settings.quiet,
     focus: settings.focus,
     osNotifications: settings.osNotifications,
+    sounds: settings.sounds,
+    effects: settings.effects,
+    outfit: chooseOutfit(settings.outfit, items, { focusing: brain.timer !== null, month }),
+    outfitChoice: settings.outfit,
+    wardrobe: items,
+    timer: brain.timer ? { ...brain.timer } : null,
   };
 }

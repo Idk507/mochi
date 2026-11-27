@@ -17,6 +17,9 @@ export type AnimatorEvents = {
   stepped(playing: string): void;
 };
 
+/** Paints extras (accessories) over the frame just drawn. */
+export type Decorator = (context: CanvasRenderingContext2D, cell: { x: number; y: number }) => void;
+
 export function createAnimator(canvas: HTMLCanvasElement, events: AnimatorEvents) {
   const context = canvas.getContext('2d');
   let pack: PetManifest | null = null;
@@ -26,6 +29,7 @@ export function createAnimator(canvas: HTMLCanvasElement, events: AnimatorEvents
   let paused = false;
   let still = false;
   let drawn = '';
+  let decorate: Decorator | null = null;
 
   function draw(): void {
     if (!context || !pack || !sheet) return;
@@ -46,6 +50,7 @@ export function createAnimator(canvas: HTMLCanvasElement, events: AnimatorEvents
       canvas.width,
       canvas.height,
     );
+    decorate?.(context, rect);
   }
 
   function schedule(): void {
@@ -74,6 +79,11 @@ export function createAnimator(canvas: HTMLCanvasElement, events: AnimatorEvents
   }
 
   return {
+    setDecorator(next: Decorator | null): void {
+      decorate = next;
+      drawn = '';
+      draw();
+    },
     setPet(nextPack: PetManifest, nextSheet: CanvasImageSource): void {
       pack = nextPack;
       sheet = nextSheet;

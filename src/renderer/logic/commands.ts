@@ -22,4 +22,14 @@ export function rangeCommand(key: 'scale' | 'opacity', value: number): Command {
 
 export const switchCommand = (petId: string): Command => ({ cmd: 'switch', arg: petId });
 
+export function flagCommand(key: 'sounds' | 'effects', enabled: boolean): Command {
+  return { cmd: 'set', arg: `${key}=${onOff(enabled)}` };
+}
+
+export const outfitCommand = (choice: string): Command => ({ cmd: 'set', arg: `outfit=${choice}` });
+
+/** Starts the default focus timer, or stops the running one. */
+export const timerCommand = (running: boolean): Command =>
+  running ? { cmd: 'timer', arg: 'off' } : { cmd: 'timer' };
+
 export const hideCommand: Command = { cmd: 'tuck' };

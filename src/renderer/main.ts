@@ -1,12 +1,15 @@
 // Renderer entry: wires the main process's state to the pet, bubble, chip and panel.
 import type { MochiApi } from '../core/ipc';
 import { createBubble } from './ui/bubble';
+import { cuesFor } from './logic/cues';
 import { createChip } from './ui/chip';
 import { byId } from './ui/dom';
+import { createEffects } from './ui/effects';
 import { createRegionReporter } from './ui/hitRegions';
 import { attachInput } from './ui/input';
 import { createPanel } from './ui/panel';
 import { createPet } from './ui/pet';
+import { createSounds } from './ui/sounds';
 
 function start(api: MochiApi): void {
   const stack = byId('stack');
@@ -44,7 +47,15 @@ function start(api: MochiApi): void {
       })
       .catch((error: unknown) => console.error('Mochi could not load the pet', error));
   });
+  const effects = createEffects();
+  const sounds = createSounds();
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let previous: Parameters<typeof cuesFor>[0] = null;
   api.onView((view) => {
+    const cues = cuesFor(previous, view, Date.now(), calm.matches);
+    previous = view;
+    cues.effects.forEach(effects.play);
+    cues.sounds.forEach(sounds.play);
     stack.style.opacity = String(view.opacity);
     pet.setView(view);
     bubble.update(view);

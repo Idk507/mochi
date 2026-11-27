@@ -25,13 +25,15 @@ export const COMMANDS = [
   'quiet',
   'focus',
   'set',
+  'timer',
   'stop',
 ] as const;
 
 /**
  * switch: arg = pet id. quiet / focus: arg = "on" | "off" | omitted (toggle).
  * set: arg = "key=value" for scale, opacity, anchor, autoStart, osNotifications,
- * launchAtLogin or userName.
+ * launchAtLogin, userName, sounds, effects or outfit.
+ * timer: arg = minutes, "off", or omitted for the default length.
  */
 export const commandSchema = z.strictObject({
   cmd: z.enum(COMMANDS),

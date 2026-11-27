@@ -5,6 +5,7 @@ import { advance, isAsleep, newBrain, snapshot, type BrainData } from './brain-s
 import type { PetEvent } from './events';
 import type { PersistedBrain } from './persisted';
 import type { BrainContext, BrainEffect, Interaction, PetViewState } from './types';
+import { finishFocus, startFocus, stopFocus } from './timer';
 import { viewOf } from './view';
 import { sayIn } from './voice';
 
@@ -30,11 +31,21 @@ export function applyInteraction(
 
 /** Call about once a second. */
 export function tick(brain: BrainState, ctx: BrainContext): BrainResult {
-  const next = advance(brain, ctx);
-  if (next.dozed || !isAsleep(next, ctx.now)) return { brain: next, effects: [] };
+  const focus = finishFocus(advance(brain, ctx), ctx);
+  const next = focus.brain;
+  const { effects } = focus;
+  if (next.dozed || !isAsleep(next, ctx.now)) return { brain: next, effects };
   const dozing = { ...next, dozed: true };
   const spoken = sayIn(dozing, [{ key: 'sleepy', kind: 'speech', vars: {} }], ctx);
-  return { brain: spoken.brain, effects: [] };
+  return { brain: spoken.brain, effects };
+}
+
+export function startTimer(brain: BrainState, minutes: number, ctx: BrainContext): BrainState {
+  return startFocus(advance(brain, ctx), minutes, ctx);
+}
+
+export function stopTimer(brain: BrainState): BrainState {
+  return stopFocus(brain);
 }
 
 export function deriveView(brain: BrainState, ctx: BrainContext): PetViewState {

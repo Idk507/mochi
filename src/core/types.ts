@@ -2,6 +2,7 @@
 import type { BondLevelId, LinePools } from './lines';
 import type { Personality } from './petpack';
 import type { Settings } from './settings';
+import type { ItemId, WardrobeEntry } from './wardrobe';
 
 export const EMOTIONS = [
   'content',
@@ -94,7 +95,18 @@ export type PetViewState = {
   quiet: boolean;
   focus: boolean;
   osNotifications: boolean;
+  sounds: boolean;
+  effects: boolean;
+  /** The accessory being worn right now. */
+  outfit: ItemId | null;
+  /** The saved choice: "auto", "none" or an item. */
+  outfitChoice: Settings['outfit'];
+  wardrobe: WardrobeEntry[];
+  /** The running focus timer. */
+  timer: FocusTimer | null;
 };
+
+export type FocusTimer = { endsAt: number; minutes: number };
 
 /** Everything impure the brain needs is passed in. */
 export type BrainContext = {
@@ -111,7 +123,7 @@ export type BrainContext = {
 /** Side effects the host should perform. */
 export type BrainEffect = {
   type: 'notify';
-  reason: 'needs_input' | 'done';
+  reason: 'needs_input' | 'done' | 'timer';
   title: string;
   body: string;
   sessionId: string;

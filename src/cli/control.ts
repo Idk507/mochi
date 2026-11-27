@@ -1,5 +1,6 @@
 // Commands that are forwarded to the running app: stop, wake, tuck, switch, quiet, set, ...
 import { PET_ID_PATTERN } from '../core/petpack';
+import { OUTFIT_CHOICES } from '../core/wardrobe';
 import { commandSchema, type Command } from '../core/protocol';
 import { DaemonError, sendCommand } from './client';
 import { EXIT, type Io } from './io';
@@ -12,16 +13,31 @@ export const SETTING_KEYS = [
   'osNotifications',
   'launchAtLogin',
   'userName',
+  'sounds',
+  'effects',
+  'outfit',
 ];
 
 export type Parsed = { command: Command } | { usage: string };
 
 export function parseControl(
-  name: 'stop' | 'wake' | 'tuck' | 'toggle' | 'switch' | 'quiet' | 'focus' | 'set',
+  name:
+    'stop' | 'wake' | 'tuck' | 'toggle' | 'switch' | 'quiet' | 'focus' | 'set' | 'timer' | 'wear',
   args: string[],
 ): Parsed {
   const [first, ...rest] = args;
   switch (name) {
+    case 'timer': {
+      if (first === undefined) return { command: { cmd: name } };
+      const value = first.toLowerCase();
+      return rest.length === 0 && /^(off|[0-9]{1,3})$/.test(value)
+        ? { command: { cmd: name, arg: value } }
+        : { usage: 'mochi timer [minutes|off]' };
+    }
+    case 'wear':
+      return first && rest.length === 0 && (OUTFIT_CHOICES as readonly string[]).includes(first)
+        ? { command: { cmd: 'set', arg: `outfit=${first}` } }
+        : { usage: `mochi wear <${OUTFIT_CHOICES.join('|')}>` };
     case 'switch':
       return first && rest.length === 0 && PET_ID_PATTERN.test(first)
         ? { command: { cmd: name, arg: first } }

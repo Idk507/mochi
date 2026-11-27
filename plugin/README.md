@@ -71,7 +71,8 @@ Add the following to `.claude/settings.json` in a project, or to your user setti
 
 ## Commands
 
-`/mochi:pet [status|switch <id>|quiet|focus|wake|tuck]` (plugin skills are namespaced).
+`/mochi:pet [status|switch <id>|quiet|focus|timer|wear <item>|wake|tuck]` (plugin skills are
+namespaced).
 
 The same CLI works in a terminal: `node plugin/dist/cli.js help`, or `mochi help` after `npm link`.
 

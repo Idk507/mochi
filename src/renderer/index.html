@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./styles/panel.css" />
     <link rel="stylesheet" href="./styles/controls.css" />
     <link rel="stylesheet" href="./styles/corners.css" />
+    <link rel="stylesheet" href="./styles/extras.css" />
   </head>
   <body>
     <main id="stage">
@@ -44,6 +45,7 @@
             </svg>
             <span id="chip-todo-text"></span>
           </span>
+          <span id="chip-timer" hidden></span>
           <span id="chip-count" hidden></span>
         </button>
 
@@ -51,6 +53,7 @@
           <button id="pet" type="button" aria-haspopup="dialog" aria-expanded="false">
             <canvas id="sprite" width="128" height="128" aria-hidden="true"></canvas>
           </button>
+          <canvas id="effects" width="240" height="230" aria-hidden="true" hidden></canvas>
           <span id="waiting-badge" title="Still waiting for you" hidden>?</span>
         </div>
       </div>
@@ -96,6 +99,25 @@
               <dd id="stat-sessions">0</dd>
             </div>
           </dl>
+
+          <h2>Focus and fun</h2>
+          <div class="row">
+            <button id="toggle-timer" class="toggle" type="button" aria-pressed="false">
+              Start 25 min focus
+            </button>
+          </div>
+          <label class="row">
+            <span class="row-label">Wear</span>
+            <select id="outfit"></select>
+          </label>
+          <div class="row">
+            <button id="toggle-effects" class="toggle" type="button" aria-pressed="true">
+              Effects
+            </button>
+            <button id="toggle-sounds" class="toggle" type="button" aria-pressed="false">
+              Sounds
+            </button>
+          </div>
 
           <h2>Settings</h2>
           <div class="row">
