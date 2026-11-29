@@ -14,6 +14,13 @@ await build({
   outfile: join(root, 'plugin', 'dist', 'hook.js'),
 });
 
+// Used only by Mochi's own chat sessions, to ask the user before Claude acts.
+await build({
+  ...shared,
+  entryPoints: [join(root, 'src', 'hook', 'approve.ts')],
+  outfile: join(root, 'plugin', 'dist', 'approve.js'),
+});
+
 const cli = join(root, 'dist', 'cli.js');
 await build({
   ...shared,

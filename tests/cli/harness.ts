@@ -24,6 +24,7 @@ export const STATUS: StatusResponse = {
       project: 'demo-app',
       activity: 'working',
       tool: 'Bash',
+      detail: null,
       since: 0,
       lastEventAt: 0,
       todo: null,

@@ -1,6 +1,7 @@
 // Per-session activity data.
 import type { PetEvent } from '../events';
 import { emptyTodo, type TodoState } from './todo';
+import { newTurn, type Turn } from './turn';
 
 /** `error` is not a base state: it is a short overlay on top of one. */
 export type BaseState = 'idle' | 'thinking' | 'working' | 'waiting' | 'done';
@@ -30,6 +31,10 @@ export type Session = Readonly<{
   lastEventAt: number;
   endedAt: number | null;
   todo: TodoState;
+  /** Counts since the last prompt. */
+  turn: Turn;
+  /** The newest running tool, in words. */
+  doing: { label: string; since: number } | null;
 }>;
 
 export function newSession(event: PetEvent, now: number): Session {
@@ -46,5 +51,7 @@ export function newSession(event: PetEvent, now: number): Session {
     lastEventAt: now,
     endedAt: null,
     todo: emptyTodo(),
+    turn: newTurn(now),
+    doing: null,
   };
 }

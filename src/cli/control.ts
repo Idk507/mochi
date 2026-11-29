@@ -22,7 +22,17 @@ export type Parsed = { command: Command } | { usage: string };
 
 export function parseControl(
   name:
-    'stop' | 'wake' | 'tuck' | 'toggle' | 'switch' | 'quiet' | 'focus' | 'set' | 'timer' | 'wear',
+    | 'stop'
+    | 'wake'
+    | 'tuck'
+    | 'toggle'
+    | 'switch'
+    | 'quiet'
+    | 'focus'
+    | 'set'
+    | 'timer'
+    | 'wear'
+    | 'chat',
   args: string[],
 ): Parsed {
   const [first, ...rest] = args;

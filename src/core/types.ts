@@ -42,6 +42,8 @@ export type SessionView = {
   project: string;
   activity: ActivityState;
   tool: string | null;
+  /** While working: what it is doing, such as "Running tests". */
+  detail: string | null;
   /** When the current activity began. */
   since: number;
   lastEventAt: number;
@@ -90,6 +92,8 @@ export type PetViewState = {
   /** Bond-level unlock: the renderer may use the `dance` animation. */
   danceUnlocked: boolean;
   petId: string;
+  /** Minimised to a small button. */
+  tucked: boolean;
   scale: number;
   opacity: number;
   quiet: boolean;

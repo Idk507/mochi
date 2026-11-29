@@ -19,6 +19,32 @@ Claude Code ──hooks──▶ hook client ──127.0.0.1 + token──▶ Mo
                        (signals only)                      state machine → emotions → overlay
 ```
 
+## Install
+
+You need [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22.12 or newer, and Claude
+Code signed in to your own account.
+
+Windows (PowerShell):
+
+```
+irm https://raw.githubusercontent.com/Idk507/mochi/main/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+macOS or Linux:
+
+```
+curl -fsSLO https://raw.githubusercontent.com/Idk507/mochi/main/install.sh
+sh install.sh
+```
+
+Read a script before running it. Running it again updates Mochi.
+
+## Hiding and bringing back
+
+*Minimise* shrinks the pet to a small round button; click it to bring Mochi back. The tray menu
+and **Ctrl/Cmd+Shift+H** do the same. *Quit* in the tray closes the app.
+
 ## Quick start
 
 You need Node.js 22.12 or newer. Get the code with
@@ -49,6 +75,31 @@ claude plugin install mochi@mochi-pet
 
 More in [plugin/README.md](plugin/README.md). To try the pet without Claude Code, start it and run
 `npm run hook:simulate`.
+
+## Chat with Claude
+
+Click the speech icon beside the pet and the chat pops out, attached to Mochi. Click again, press
+**Esc** or use the minimise button to tuck it away. You can also use the tray, **Ctrl+Shift+M**
+(**Cmd+Shift+M** on macOS) or `mochi chat`. The arrow button pops it out into a free window.
+
+- **Free, answered by Mochi:** `status`, `timer 25`, `wear beanie`, `switch to bolt`,
+  `quiet on`, `hide`, greetings and thank-yous.
+- **Modes:** *Ask first* needs your approval before changes; *Plan* only looks and proposes.
+- **Extras:** replies appear as they are written, the speaker button reads them aloud, and
+  *Copy command to continue in terminal* moves the conversation to Claude Code.
+
+1. The window checks that Claude Code is installed and signed in. If not signed in, copy the
+   command it shows and finish signing in yourself.
+2. Choose a folder you trust. Claude works only from there.
+3. Ask for something. When Claude wants to run a command or change a file, you see exactly what
+   and choose **Allow once** or **Deny**. Unanswered requests are denied after about two minutes.
+
+It runs **your** Claude Code with your account, so each message uses your usage; the reply shows
+the cost Claude Code reports. Pick **Haiku** for the cheapest answers. Conversations are not
+saved. Things your own Claude Code settings already allow run without asking. For voice, use your
+system's dictation (**Win+H** on Windows). claude.ai chat and Cowork cannot be driven from Mochi.
+
+Tick **Start Mochi when I sign in to this computer** to have it ready after every restart.
 
 ## In Claude Code
 

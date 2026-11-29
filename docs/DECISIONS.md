@@ -77,3 +77,29 @@ Append a new entry whenever a significant technical choice is made or changed. N
 - **Why:** works with every pet pack, including hatched ones, and stays original.
 - **Rules:** earned items are never removed; effects off in focus mode and reduced motion; sounds
   off by default and in quiet mode; the particle loop stops when nothing is in the air.
+
+### D13 — Chat assistant that runs the user's own Claude Code
+- **Date:** 2026-11-29 (user asked for a "Jarvis" style assistant)
+- **Decision:** a chat window starts the user's installed, unmodified Claude Code in print mode
+  (`-p --output-format stream-json`) in a folder the user chose and trusted. Permission mode is
+  forced to `manual`; a session-only `PermissionRequest` hook (`approve.js`) asks the user in the
+  chat window and answers Claude Code. No answer, or any failure, means deny.
+- **Privacy:** golden rule 2 gains one exception: chat text passes to the user's Claude Code, stays
+  in memory only, and is never logged or saved. The pet's observation of sessions is unchanged.
+- **Accounts:** each user signs in through Anthropic's own flow. Mochi never reads, stores or
+  forwards credentials, and keeps only whether Claude Code says it is signed in.
+- **Terms:** Anthropic's legal page says products that run Claude Code require agreeing to the
+  Commercial Terms, an unmodified binary, and each end user authenticating themselves. Check this
+  before distributing Mochi to others: <https://code.claude.com/docs/en/legal-and-compliance>.
+- **Not covered:** claude.ai chat and Cowork offer no supported way to be driven from here.
+- **Alternatives:** the Agent SDK (adds a dependency and expects API keys).
+
+### D14 — Chat attached to the pet, and a pet that never disappears
+- **Date:** 2026-11-29 (user asked)
+- **Decision:** the chat is a frameless window docked beside the pet that follows it, with
+  one-click minimise and an optional pop-out. "Hide" now minimises the pet to a button instead of
+  hiding the window. Mochi answers small talk, status and pet commands itself.
+- **Why:** a separate window felt detached, and a hidden pet was hard to find again. Local
+  answers are instant and cost nothing.
+- **Install:** scripts for a source install, and a tag-triggered workflow that drafts unsigned
+  installers.

@@ -8,6 +8,11 @@ files:
   - out/**
   - package.json
 extraResources:
+  # Lets an installed app add its plugin and answer approvals.
+  - from: plugin
+    to: connect/plugin
+  - from: .claude-plugin
+    to: connect/.claude-plugin
   - from: pets
     to: pets
   - from: build/tray.png

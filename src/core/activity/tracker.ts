@@ -6,6 +6,7 @@ import { newSession, type Session } from './session';
 import { activityOf, advanceSession } from './timers';
 import { applyTodo } from './todo';
 import { applyTransition } from './transitions';
+import { activityLabel, countTool, newTurn, summarize } from './turn';
 
 export type Sessions = ReadonlyMap<string, Session>;
 
@@ -16,6 +17,8 @@ export type ActivityChange = {
   /** Set when this event ended a turn. */
   turnEnded: 'ok' | 'failed' | null;
   todoCompleted: Todo | null;
+  /** What a successfully finished turn added up to. */
+  turnSummary: string | null;
 };
 
 export function advanceSessions(sessions: Sessions, now: number): Sessions {
@@ -29,14 +32,31 @@ export function advanceSessions(sessions: Sessions, now: number): Sessions {
 
 export function trackEvent(sessions: Sessions, event: PetEvent, now: number): ActivityChange {
   const known = sessions.get(event.sessionId);
-  const quiet = { enteredWaiting: false, turnEnded: null, todoCompleted: null };
+  const quiet = { enteredWaiting: false, turnEnded: null, todoCompleted: null, turnSummary: null };
   if (!known && event.kind === 'session_end') return { sessions, ...quiet };
 
   const before = known ?? newSession(event, now);
   const moved = applyTransition(before, event, now);
   const todo = applyTodo(moved.todo, event);
+  // Subagent work counts towards the turn too, but only the main thread names it.
+  const main = event.agentId === undefined;
+  const label = event.kind === 'tool_start' && main ? activityLabel(event) : null;
   const after: Session = {
     ...moved,
+    turn:
+      event.kind === 'prompt' && main
+        ? newTurn(now)
+        : event.kind === 'tool_end'
+          ? countTool(moved.turn, event)
+          : moved.turn,
+    doing:
+      event.kind === 'tool_start' && main
+        ? label
+          ? { label, since: now }
+          : null
+        : moved.inflight.length
+          ? moved.doing
+          : null,
     todo: todo.state,
     project: event.project,
     lastEventAt: Math.max(moved.lastEventAt, now),
@@ -52,6 +72,7 @@ export function trackEvent(sessions: Sessions, event: PetEvent, now: number): Ac
     enteredWaiting: before.base !== 'waiting' && after.base === 'waiting',
     turnEnded: ended,
     todoCompleted: todo.completed,
+    turnSummary: ended === 'ok' ? summarize(after.turn, now) : null,
   };
 }
 
@@ -65,6 +86,7 @@ function toView(session: Session, now: number): SessionView {
     sessionId: session.sessionId,
     project: session.project,
     activity,
+    detail: activity === 'working' ? (session.doing?.label ?? null) : null,
     tool,
     since,
     lastEventAt: session.lastEventAt,

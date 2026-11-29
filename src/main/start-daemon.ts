@@ -1,4 +1,5 @@
 // Starts the HTTP daemon and advertises it in daemon.json. Returns a synchronous stop.
+import type { ApprovalRequest } from '../core/chat';
 import { APP_VERSION } from '../core/config';
 import type { Controller } from './controller';
 import { removeDaemonFile, writeDaemonFile } from './daemon-file';
@@ -10,6 +11,7 @@ export function startDaemon(
   controller: Pick<Controller, 'handleEvent' | 'handleCommand' | 'status'>,
   logger: Logger,
   ports: Pick<ServerOptions, 'port' | 'fallbacks'> = {},
+  onApproval?: (request: ApprovalRequest) => Promise<boolean>,
 ): () => void {
   const token = createToken();
   let running: RunningServer | null = null;
@@ -26,6 +28,7 @@ export function startDaemon(
       onEvent: (event) => controller.handleEvent(event),
       onCommand: (command) => controller.handleCommand(command),
       getStatus: () => controller.status(),
+      onApproval,
     },
   })
     .then((server) => {

@@ -97,6 +97,20 @@ without editing settings by hand.
 - [x] Particle effects
 - [ ] Optional sounds _(written; not listened to)_
 
+## Phase 6c — Assistant
+- [x] Chat window, setup list, chat icon, tray entry, shortcut, `mochi chat`
+- [ ] Approvals with a real Claude Code session _(tested with the real hook and a stand-in only)_
+- [x] Start at sign-in on Windows (registry command runs; not tried after a reboot)
+- [x] Live activity, turn summary and long-task check-in
+
+## Phase 6d — Companion chat
+- [x] Docked chat that follows the pet, minimise, restore and pop-out
+- [x] Redesign: live pet header, step cards, streaming reply, Markdown, plan mode
+- [x] Local assistant replies and commands
+- [ ] Spoken replies _(written; not listened to)_
+- [ ] One-command installers _(written; not run on a clean machine)_
+- [ ] Release workflow _(written; never triggered)_
+
 ## Phase 7 — Release
 - [ ] electron-builder installers (Windows, macOS, Linux), auto-start on login (opt-in) _(configured)_
 - [ ] README with GIF demo, architecture diagram, privacy section _(no GIF yet)_

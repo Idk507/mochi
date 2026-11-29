@@ -1,6 +1,7 @@
 // Mochi's brain: the pure API the main process talks to. Every call returns a new state.
 import { handleEvent } from './apply-event';
 import { handleInteraction } from './apply-interaction';
+import { checkIn } from './check-in';
 import { advance, isAsleep, newBrain, snapshot, type BrainData } from './brain-state';
 import type { PetEvent } from './events';
 import type { PersistedBrain } from './persisted';
@@ -32,7 +33,7 @@ export function applyInteraction(
 /** Call about once a second. */
 export function tick(brain: BrainState, ctx: BrainContext): BrainResult {
   const focus = finishFocus(advance(brain, ctx), ctx);
-  const next = focus.brain;
+  const next = checkIn(focus.brain, ctx);
   const { effects } = focus;
   if (next.dozed || !isAsleep(next, ctx.now)) return { brain: next, effects };
   const dozing = { ...next, dozed: true };

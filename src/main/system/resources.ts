@@ -16,5 +16,12 @@ export function resolveResources({ isPackaged, resourcesPath, mainDir }: Resourc
     trayIcon: isPackaged ? join(resourcesPath, 'tray.png') : join(root, 'build', 'tray.png'),
     preload: join(mainDir, '..', 'preload', 'index.js'),
     indexHtml: join(mainDir, '..', 'renderer', 'index.html'),
+    chatPreload: join(mainDir, '..', 'preload', 'chat.js'),
+    chatHtml: join(mainDir, '..', 'renderer', 'chat.html'),
+    /** Where `plugin/` and the marketplace file live, for installing the plugin. */
+    pluginRoot: isPackaged ? join(resourcesPath, 'connect') : root,
+    approveHook: isPackaged
+      ? join(resourcesPath, 'connect', 'plugin', 'dist', 'approve.js')
+      : join(root, 'plugin', 'dist', 'approve.js'),
   };
 }

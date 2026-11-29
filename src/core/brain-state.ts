@@ -24,6 +24,8 @@ export type BrainData = Readonly<{
   voice: Omit<Voice, 'recentLines'>;
   /** Not saved: a restart simply ends it. */
   timer: FocusTimer | null;
+  /** The long task already mentioned, so each gets one check-in. */
+  checkedIn: string;
 }>;
 
 export function awakeBaseline(ctx: BrainContext): Mood {
@@ -63,6 +65,7 @@ export function newBrain(persisted: PersistedBrain | null, ctx: BrainContext): B
     sessions: new Map(),
     voice: { bubble: null, lastSpokeAt: null, seq: 0 },
     timer: null,
+    checkedIn: '',
   };
 }
 

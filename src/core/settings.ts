@@ -1,5 +1,6 @@
 // User settings, persisted in state.json.
 import * as z from 'zod/mini';
+import { CHAT_MODELS, CHAT_MODES } from './chat';
 import { OUTFIT_CHOICES } from './wardrobe';
 
 /** The window corner the pet sits in. */
@@ -28,6 +29,16 @@ export const settingsSchema = z.object({
   /** Confetti, hearts and rain around the pet. */
   effects: z._default(z.boolean(), true),
   outfit: z._default(z.enum(OUTFIT_CHOICES), 'auto'),
+  /** Where chat sessions work. Chosen and trusted by the user in the chat window. */
+  chatFolder: z._default(z.string(), ''),
+  chatModel: z._default(z.enum(CHAT_MODELS), ''),
+  chatMode: z._default(z.enum(CHAT_MODES), 'manual'),
+  /** Read replies aloud with the computer's own voice. */
+  chatVoice: z._default(z.boolean(), false),
+  /** The chat stays beside the pet unless popped out. */
+  chatDocked: z._default(z.boolean(), true),
+  /** Set after the chat has introduced itself once. */
+  welcomed: z._default(z.boolean(), false),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -51,4 +62,10 @@ export const DEFAULT_SETTINGS: Settings = {
   sounds: false,
   effects: true,
   outfit: 'auto',
+  chatFolder: '',
+  chatModel: '',
+  chatMode: 'manual',
+  chatVoice: false,
+  chatDocked: true,
+  welcomed: false,
 };

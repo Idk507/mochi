@@ -133,18 +133,18 @@ describe('daily recap', () => {
     pet.passTests();
     pet.ran({ commandClass: 'git_commit' });
     pet.wait(MINUTE).send('turn_done');
-    expect(said(pet)).toBe('done');
+    expect(said(pet)).toMatch(/^Done in/);
     pet.at('2026-11-25T17:00:00Z').send('turn_done');
     expect(said(pet)).toBe('recap 1/1');
     pet.wait(MINUTE).send('turn_done');
-    expect(said(pet)).toBe('done');
+    expect(said(pet)).toMatch(/^Done in/);
   });
 
   it('stays silent with nothing to report', () => {
     const pet = make().at('2026-11-25T18:00:00Z');
     pet.passTests();
     pet.wait(MINUTE).send('turn_done');
-    expect(said(pet)).toBe('done');
+    expect(said(pet)).toBe('Done in 1m: 1 command, tests passed');
     expect(pet.saved().today.recapShown).toBe(false);
   });
 

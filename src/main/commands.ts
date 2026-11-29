@@ -23,6 +23,7 @@ export type CommandPlan = CommandResponse & {
   quit?: boolean;
   /** Minutes to count down; 0 stops the timer. */
   timer?: number;
+  openChat?: boolean;
 };
 
 const fail = (message: string): CommandPlan => ({ ok: false, message });
@@ -109,6 +110,8 @@ export function planCommand(
       return planSet(arg ?? '', settings);
     case 'timer':
       return planTimer(arg);
+    case 'chat':
+      return { ok: true, message: 'Opening the chat.', openChat: true };
     case 'stop':
       return { ok: true, message: 'Mochi is going to sleep. Bye!', quit: true };
   }

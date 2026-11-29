@@ -21,9 +21,10 @@ export function headline(sessions: readonly SessionView[]): string | null {
   const [top, ...rest] = sessions;
   if (!top || top.activity === 'idle') return null;
   const tool = top.activity === 'working' && top.tool ? ` · ${top.tool}` : '';
+  const title = top.detail ?? `${TITLES[top.activity]}${tool}`;
   const others = rest.filter((session) => session.activity !== 'idle').length;
   const more = others ? ` (+${others} more)` : '';
-  return `${TITLES[top.activity]}${tool} — ${top.project}${more}`;
+  return `${title} — ${top.project}${more}`;
 }
 
 /** `brain` must already be advanced to `ctx.now`. */
@@ -55,6 +56,7 @@ export function viewOf(brain: BrainData, ctx: BrainContext): PetViewState {
     mood: { ...saved.mood },
     danceUnlocked: bond.level === 'partner' || bond.level === 'best',
     petId: settings.petId,
+    tucked: !settings.visible,
     scale: settings.scale,
     opacity: settings.opacity,
     quiet: settings.quiet,

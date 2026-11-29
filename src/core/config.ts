@@ -30,6 +30,8 @@ export const ACTIVITY = {
   endedRemoveMs: 30 * SECOND,
   /** After this long, the wave softens to a calm waiting pose. */
   waitingCalmMs: 30 * SECOND,
+  /** A tool running this long earns one check-in. */
+  longTaskMs: 90 * SECOND,
 } as const;
 
 export const MOOD = {

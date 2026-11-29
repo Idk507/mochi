@@ -120,7 +120,7 @@ describe('aggregate view', () => {
 
   it.each([
     ['needs_input', undefined, 'Needs you — proj'],
-    ['tool_start', 'Bash', 'Working · Bash — proj'],
+    ['tool_start', 'Bash', 'Running a command — proj'],
     ['prompt', undefined, 'Thinking — proj'],
     ['turn_done', undefined, 'Done — proj'],
   ] as const)('writes a headline for %s', (kind, tool, expected) => {

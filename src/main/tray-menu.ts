@@ -6,6 +6,7 @@ import type { Settings } from '../core/settings';
 export type TrayActions = {
   run(command: Command): void;
   showSessions(): void;
+  openChat(): void;
   openDataFolder(): void;
   quit(): void;
 };
@@ -47,9 +48,10 @@ export function buildTrayMenu(
 
   return [
     {
-      label: settings.visible ? 'Tuck away' : 'Wake up',
+      label: settings.visible ? 'Minimise pet' : 'Bring pet back',
       click: () => actions.run({ cmd: settings.visible ? 'tuck' : 'wake' }),
     },
+    { label: 'Chat with Claude', click: () => actions.openChat() },
     { label: 'Show sessions', click: () => actions.showSessions() },
     { type: 'separator' },
     mode('Quiet mode', 'quiet'),
@@ -70,7 +72,7 @@ export function buildTrayMenu(
     { label: 'Opacity', submenu: choices('opacity', OPACITIES) },
     { type: 'separator' },
     toggle('Desktop notifications', 'osNotifications'),
-    toggle('Launch at login', 'launchAtLogin'),
+    toggle('Start when I sign in', 'launchAtLogin'),
     toggle('Start with Claude Code', 'autoStart'),
     { type: 'separator' },
     { label: 'Open data folder', click: () => actions.openDataFolder() },

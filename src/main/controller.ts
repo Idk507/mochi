@@ -18,6 +18,7 @@ export type ControllerHost = {
   pet(pet: ActivePet): void;
   settings(next: Settings, previous: Settings): void;
   notify(effect: BrainEffect): void;
+  openChat?(): void;
   quit(): void;
 };
 
@@ -177,6 +178,7 @@ export function createController(deps: ControllerDeps, initial: StateFile | null
             plan.timer > 0 ? api.startTimer(brain, plan.timer, context()) : api.stopTimer(brain);
           push();
         }
+        if (plan.openChat) host.openChat?.();
         if (plan.quit) host.quit();
         return { ok: plan.ok, message: plan.message };
       } catch (error) {

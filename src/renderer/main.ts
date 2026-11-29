@@ -3,6 +3,7 @@ import type { MochiApi } from '../core/ipc';
 import { createBubble } from './ui/bubble';
 import { cuesFor } from './logic/cues';
 import { createChip } from './ui/chip';
+import { createCompanion } from './ui/companion';
 import { byId } from './ui/dom';
 import { createEffects } from './ui/effects';
 import { createRegionReporter } from './ui/hitRegions';
@@ -22,8 +23,19 @@ function start(api: MochiApi): void {
   );
   const panel = createPanel(api, pet.button, () => changed());
   const chip = createChip(() => panel.toggle());
+  const chatButton = byId('chat-button');
+  chatButton.addEventListener('click', () => api.toggleChat());
+  const companion = createCompanion(api, () => changed());
   const regions = createRegionReporter(api, {
-    elements: [bubble.element, chip.element, chip.countBadge, badge, panel.element],
+    elements: [
+      bubble.element,
+      chip.element,
+      chip.countBadge,
+      badge,
+      chatButton,
+      companion.peek,
+      panel.element,
+    ],
     petBox: () => pet.hitBox(),
     isModal: () => panel.isOpen(),
   });
@@ -39,6 +51,7 @@ function start(api: MochiApi): void {
   });
 
   api.onPet((assets) => {
+    companion.setPet(assets);
     pet
       .setAssets(assets)
       .then(() => {
@@ -57,6 +70,8 @@ function start(api: MochiApi): void {
     cues.effects.forEach(effects.play);
     cues.sounds.forEach(sounds.play);
     stack.style.opacity = String(view.opacity);
+    companion.update(view);
+    if (view.tucked) panel.close();
     pet.setView(view);
     bubble.update(view);
     chip.update(view);

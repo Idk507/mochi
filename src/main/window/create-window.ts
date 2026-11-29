@@ -5,7 +5,7 @@ import type { Rect } from '../../core/ipc';
 export type PageSource = { preload: string; indexHtml: string; devUrl: string | undefined };
 
 /** The pet only ever shows its own page: no navigation, popups, webviews or permissions. */
-function lockDown(contents: WebContents, isDev: boolean): void {
+export function lockDown(contents: WebContents, isDev: boolean): void {
   const stay = (event: { preventDefault(): void }, url: string): void => {
     // The dev server reloads the page it is already on.
     if (!(isDev && url === contents.getURL())) event.preventDefault();

@@ -26,6 +26,7 @@ export const COMMANDS = [
   'focus',
   'set',
   'timer',
+  'chat',
   'stop',
 ] as const;
 

@@ -86,6 +86,9 @@ mochi/
 2. **Privacy first.** Never send or store prompt text, file contents, or full command output.
    Only derived signals (tool name, file extension, exit code, test pass/fail, counts).
    Everything stays on the local machine. The daemon binds to `127.0.0.1` only and checks a token.
+   The one exception is Mochi's chat (D13): text the user types there goes to their own Claude
+   Code, is held in memory only, and is never logged or saved. In chat, Claude never acts without
+   the user's approval where Claude Code would ask.
 3. **`src/core` is pure.** No `fs`, no `electron`, no `Date.now()` inside logic: pass `now` and
    a seeded `rng` in. This keeps the emotion engine fully unit-testable.
 4. **Kind pet, no guilt.** The pet never dies, never begs, never shames the user for breaks or

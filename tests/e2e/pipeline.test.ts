@@ -118,7 +118,7 @@ describe('a coding session, from hook to pet', { timeout: 60_000 }, () => {
     await fire('PreToolUse', bash(`npm test -- ${SECRET}`));
     expect(look('working')).toMatchObject({
       activity: 'working',
-      headline: 'Working · Bash — my-app',
+      headline: 'Running tests — my-app',
     });
   });
 

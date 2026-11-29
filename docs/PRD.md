@@ -75,11 +75,23 @@ ever getting in the way.
 Ideas not yet built: a daily diary page, a shareable "postcard" of the day, pets that visit
 each other when several sessions run, seasonal scenery, a gentle roam mode, a pet pack gallery.
 
+### 4.5 Assistant
+
+| ID | Feature | Priority |
+|---|---|---|
+| A1 | Chat icon, tray entry and Ctrl/Cmd+Shift+M open a chat with the user's own Claude Code | P1 |
+| A2 | Every action Claude would ask about is shown in full and needs Allow or Deny | P0 |
+| A3 | Setup list: Claude Code found, signed in, pet connected, folder chosen | P1 |
+| A4 | One-click quick tasks, model choice, stop and new conversation | P2 |
+| A5 | Live activity ("Running tests"), a summary after each turn, a check-in on long tasks | P1 |
+| A6 | Start when the user signs in to the computer | P1 |
+
 ## 5. Non-goals (v1)
 
 - No cloud backend, accounts, or telemetry.
 - No pet death, hunger meters, or guilt mechanics.
-- No reading prompt text, code or full command output.
+- No reading prompt text, code or full command output from observed sessions (the chat in 4.5
+  handles only what the user types there and what Claude replies; see D13).
 - No support for the Claude Code desktop/web app UIs (hooks run with the CLI; the overlay works
   anywhere hooks fire).
 

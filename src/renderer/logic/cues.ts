@@ -41,7 +41,7 @@ export function cuesFor(
   else if (count(next, 'done') > count(previous, 'done')) sounds.push('done');
   else if (changed === 'confetti' && !next.focus) sounds.push('cheer');
 
-  const showEffects = next.effects && !next.focus && !reducedMotion;
+  const showEffects = next.effects && !next.focus && !next.tucked && !reducedMotion;
   return {
     effects: showEffects ? effects : [],
     sounds: next.sounds && !next.quiet ? sounds : [],

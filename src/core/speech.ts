@@ -12,7 +12,13 @@ export type LineVars = Partial<
 >;
 
 /** Something the pet would like to say, in a line pool. */
-export type Candidate = { key: string; kind: BubbleKind; vars: LineVars };
+export type Candidate = {
+  key: string;
+  kind: BubbleKind;
+  vars: LineVars;
+  /** Said as written instead of picking from the pool. */
+  text?: string;
+};
 
 export type Voice = Readonly<{
   bubble: Bubble | null;
@@ -93,16 +99,19 @@ export function speak(
     const { key, kind, vars } = candidate;
     if (!allowedByMode(kind, ctx.settings) || !mayInterrupt(voice, kind, ctx)) continue;
     const pool = poolFor(ctx.lines, key, level).filter((line) => fillable(line, vars));
-    const line = pickLine(pool, voice.recentLines, ctx.rng);
+    const line = candidate.text ?? pickLine(pool, voice.recentLines, ctx.rng);
     if (line === null) continue;
     const seq = voice.seq + 1;
     const bubble: Bubble = {
       id: `b${ctx.now}-${seq}`,
-      text: fill(line, vars),
+      text: candidate.text ?? fill(line, vars),
       kind,
       expiresAt: ctx.now + duration(kind, ctx.rng),
     };
-    const recentLines = [...voice.recentLines, line].slice(-MEMORY.lineHistory);
+    // Written-out text carries project details, so it is not remembered.
+    const recentLines = candidate.text
+      ? [...voice.recentLines]
+      : [...voice.recentLines, line].slice(-MEMORY.lineHistory);
     return { voice: { bubble, lastSpokeAt: ctx.now, recentLines, seq }, said: candidate };
   }
   return { voice, said: null };

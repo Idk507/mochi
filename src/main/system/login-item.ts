@@ -57,9 +57,7 @@ export function applyLoginItem(enabled: boolean, options: LoginItemOptions): voi
   }
   app.setLoginItemSettings({
     openAtLogin: enabled,
-    // Only Windows honours these; arguments there must arrive already quoted.
-    ...(platform === 'win32'
-      ? { path: launch.command, args: launch.args.map((arg) => `"${arg}"`) }
-      : {}),
+    // Only Windows honours these. Electron quotes each argument itself, so none is added here.
+    ...(platform === 'win32' ? { path: launch.command, args: launch.args } : {}),
   });
 }

@@ -10,8 +10,10 @@ export const IPC = {
   pet: 'mochi:pet',
   openPanel: 'mochi:open-panel',
   layout: 'mochi:layout',
+  chatBadge: 'mochi:chat-badge',
   // renderer → main
   panelOpen: 'mochi:panel-open',
+  toggleChat: 'mochi:toggle-chat',
   ready: 'mochi:ready',
   interact: 'mochi:interact',
   dragStart: 'mochi:drag-start',
@@ -22,6 +24,9 @@ export const IPC = {
   command: 'mochi:command',
   listPets: 'mochi:list-pets',
 } as const;
+
+/** What the pet's chat button should show. */
+export type ChatBadge = { open: boolean; docked: boolean; unread: number; busy: boolean };
 
 /** CSS pixels relative to the window's top-left corner. */
 export type Rect = { x: number; y: number; width: number; height: number };
@@ -43,6 +48,9 @@ export type MochiApi = {
   onLayout(listener: (corner: Corner) => void): void;
   /** The window takes keyboard focus only while the panel is open. */
   setPanelOpen(open: boolean): void;
+  /** One click opens the chat beside the pet; the next tucks it away. */
+  toggleChat(): void;
+  onChatBadge(listener: (badge: ChatBadge) => void): void;
   interact(interaction: 'hover' | 'click' | 'pet'): void;
   /** Main moves the window with the cursor between these two calls. */
   dragStart(): void;

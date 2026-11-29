@@ -1,11 +1,17 @@
 // Builds the running app: controller, window, tray and daemon.
-import { app, shell } from 'electron';
+import { app, globalShortcut, shell } from 'electron';
 import * as brain from '../core/brain';
 import { APP_VERSION } from '../core/config';
-import { IPC } from '../core/ipc';
+import { IPC, type PetAssets } from '../core/ipc';
+import type { PetViewState } from '../core/types';
 import en from '../core/lines/en.json';
 import { linePoolsSchema } from '../core/lines';
 import { dataPaths } from '../shared/paths';
+import { createChatWindow } from './chat-window';
+import { createChatController } from './claude/chat-controller';
+import { findClaude } from './claude/locate';
+import { runTurn } from './claude/runner';
+import { checkClaude, installPlugin } from './claude/setup';
 import { MAIN } from './constants';
 import { createController, type Controller } from './controller';
 import { registerIpc } from './ipc';
@@ -34,6 +40,11 @@ export function startRuntime(logger: Logger): Runtime {
   let petWindow: PetWindow | null = null;
   let tray: PetTray | null = null;
   let quitting = false;
+  let openChat = (): void => {};
+  let toggleChat = (): void => {};
+  let followPet = (): void => {};
+  let chatView: ((view: PetViewState) => void) | null = null;
+  let chatPet: ((pet: PetAssets) => void) | null = null;
   const quit = (): void => app.quit();
   // A deliberate Quit stays quit: the hook must not reopen the app until the user starts it
   // again. The saved setting is untouched, so the next start restores launch.json.
@@ -51,9 +62,15 @@ export function startRuntime(logger: Logger): Runtime {
       logger,
       save: (snapshot) => store.scheduleSave(snapshot),
       host: {
-        view: (view) => petWindow?.send(IPC.view, view),
+        view: (view) => {
+          petWindow?.send(IPC.view, view);
+          chatView?.(view);
+        },
         pet: (pet) => {
-          if (pet.assets) petWindow?.send(IPC.pet, pet.assets);
+          if (pet.assets) {
+            petWindow?.send(IPC.pet, pet.assets);
+            chatPet?.(pet.assets);
+          }
           petWindow?.apply();
           tray?.refresh();
         },
@@ -61,8 +78,10 @@ export function startRuntime(logger: Logger): Runtime {
           petWindow?.apply();
           tray?.refresh();
           sync(next, previous);
+          followPet();
         },
         notify: (effect) => showNotification(effect, wake, logger),
+        openChat: () => openChat(),
         quit: () => void setTimeout(quitByUser, MAIN.quitDelayMs),
       },
     },
@@ -90,8 +109,73 @@ export function startRuntime(logger: Logger): Runtime {
       ),
     onDragEnd: () => controller.handleInteraction('drag_end'),
     isQuitting: () => quitting,
+    onBoundsChange: () => followPet(),
   });
-  registerIpc(controller, petWindow, logger);
+  registerIpc(controller, petWindow, logger, () => toggleChat());
+
+  const dev = app.isPackaged ? undefined : process.env['ELECTRON_RENDERER_URL'];
+  const chatWindow = createChatWindow({
+    page: {
+      preload: resources.chatPreload,
+      indexHtml: resources.chatHtml,
+      devUrl: dev && new URL('chat.html', `${dev}/`).toString(),
+    },
+    logger,
+    controller: () => chat,
+    getSettings: () => controller.getSettings(),
+    updateSettings: (patch) => controller.updateSettings(patch),
+    place: () => {
+      if (!petWindow || petWindow.browserWindow.isDestroyed()) return null;
+      const manifest = controller.getPet().assets?.manifest;
+      const scale = (manifest?.scale ?? 2) * controller.getSettings().scale;
+      const frame = manifest?.frame ?? { width: 64, height: 64 };
+      // A tucked pet is a small button in the same corner.
+      const pet = controller.getSettings().visible
+        ? { width: frame.width * scale, height: frame.height * scale }
+        : { width: 56, height: 56 };
+      const window = petWindow.browserWindow.getBounds();
+      return { window, corner: petWindow.corner(), pet };
+    },
+    current: () => ({ view: controller.view(), pet: controller.getPet().assets ?? null }),
+    badge: (badge) => petWindow?.send(IPC.chatBadge, badge),
+  });
+  const chat = createChatController({
+    runner: runTurn,
+    approveHook: resources.approveHook,
+    platform: process.platform,
+    check: () => checkClaude(findClaude()),
+    install: (claude) => installPlugin(claude, resources.pluginRoot),
+    getSettings: () => controller.getSettings(),
+    changed: (state) => chatWindow.update(state),
+    pet: {
+      view: () => controller.view(),
+      command: (command) => controller.handleCommand(command),
+      interact: (interaction) => controller.handleInteraction(interaction),
+    },
+    attention: () => chatWindow.open(),
+  });
+  openChat = () => chatWindow.open();
+  toggleChat = () => chatWindow.toggle();
+  followPet = () => chatWindow.follow();
+  chatView = (view) => chatWindow.view(view);
+  chatPet = (assets) => chatWindow.pet(assets);
+  // The first time, open the chat so a new user sees what to set up.
+  if (!controller.getSettings().welcomed) {
+    controller.updateSettings({ welcomed: true });
+    petWindow.browserWindow.once('ready-to-show', () => openChat());
+  }
+  // Summon the assistant from anywhere.
+  if (!globalShortcut.register('CommandOrControl+Shift+M', () => toggleChat())) {
+    logger.warn('the chat shortcut is already taken');
+  }
+  // Brings Mochi back (or tucks it away) from anywhere.
+  if (
+    !globalShortcut.register('CommandOrControl+Shift+H', () => {
+      void controller.handleCommand({ cmd: 'toggle' });
+    })
+  ) {
+    logger.warn('the show-or-hide shortcut is already taken');
+  }
   // Windows ends the session without the usual quit events.
   petWindow.browserWindow.on('session-end', () => shutdown());
 
@@ -104,6 +188,7 @@ export function startRuntime(logger: Logger): Runtime {
         // Clicking the current choice unticks it natively without changing any setting.
         tray?.refresh();
       },
+      openChat: () => openChat(),
       showSessions: () => {
         wake();
         petWindow?.send(IPC.openPanel);
@@ -120,7 +205,9 @@ export function startRuntime(logger: Logger): Runtime {
   );
 
   sync(controller.getSettings(), null);
-  const stopDaemon = startDaemon(paths.daemon, controller, logger);
+  const stopDaemon = startDaemon(paths.daemon, controller, logger, {}, (request) =>
+    chat.requestApproval(request),
+  );
   controller.start();
   store.scheduleSave(controller.snapshot);
 
@@ -143,6 +230,9 @@ export function startRuntime(logger: Logger): Runtime {
     petWindow?.endDrag();
     store.scheduleSave(controller.snapshot);
     store.flush();
+    chat.dispose();
+    chatWindow.destroy();
+    globalShortcut.unregisterAll();
     stopDaemon();
     tray?.destroy();
     logger.info('stopped');

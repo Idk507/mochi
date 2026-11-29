@@ -67,13 +67,13 @@ describe('launch.json', () => {
 describe('launch at login', () => {
   const launch = { command: '/opt/My Apps/mochi', args: ['/src/app'] };
 
-  it('uses the login item API on Windows, with quoted arguments', () => {
+  it('leaves quoting to Electron on Windows', () => {
     const app = { setLoginItemSettings: vi.fn() };
     applyLoginItem(true, { platform: 'win32', app, launch });
     expect(app.setLoginItemSettings).toHaveBeenCalledWith({
       openAtLogin: true,
       path: launch.command,
-      args: ['"/src/app"'],
+      args: ['/src/app'],
     });
     applyLoginItem(false, { platform: 'darwin', app, launch });
     expect(app.setLoginItemSettings).toHaveBeenLastCalledWith({ openAtLogin: false });
@@ -149,6 +149,7 @@ describe('tray menu', () => {
   const actions: TrayActions = {
     run: vi.fn(),
     showSessions: vi.fn(),
+    openChat: vi.fn(),
     openDataFolder: vi.fn(),
     quit: vi.fn(),
   };
@@ -165,26 +166,26 @@ describe('tray menu', () => {
   it('offers every control', () => {
     const item = find();
     for (const label of [
-      'Tuck away',
+      'Minimise pet',
       'Quiet mode',
       'Focus mode',
       'Pet',
       'Size',
       'Opacity',
       'Desktop notifications',
-      'Launch at login',
+      'Start when I sign in',
       'Start with Claude Code',
       'Open data folder',
       'Quit Mochi',
     ]) {
       expect(item(label), label).toBeDefined();
     }
-    expect(find({ ...DEFAULT_SETTINGS, visible: false })('Wake up')).toBeDefined();
+    expect(find({ ...DEFAULT_SETTINGS, visible: false })('Bring pet back')).toBeDefined();
   });
 
   it('sends commands', () => {
     const item = find();
-    click(item('Tuck away'));
+    click(item('Minimise pet'));
     expect(actions.run).toHaveBeenLastCalledWith({ cmd: 'tuck' });
     click(item('Quiet mode'));
     expect(actions.run).toHaveBeenLastCalledWith({ cmd: 'quiet', arg: 'on' });

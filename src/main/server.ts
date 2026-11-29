@@ -1,6 +1,7 @@
 // The local daemon: loopback-only HTTP with a bearer token. Plain Node, no Electron.
 import { randomBytes } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { approvalRequestSchema, type ApprovalRequest } from '../core/chat';
 import { NET } from '../core/config';
 import { petEventSchema, type PetEvent } from '../core/events';
 import { commandSchema, type Command, type CommandResponse } from '../core/protocol';
@@ -14,6 +15,8 @@ export type ServerHandlers = {
   onEvent(event: PetEvent): void;
   onCommand(command: Command): CommandResponse;
   getStatus(): StatusResponse;
+  /** Asks the user about a chat session's tool. Absent means every request is refused. */
+  onApproval?(request: ApprovalRequest): Promise<boolean>;
 };
 
 export type ServerOptions = {
@@ -28,7 +31,15 @@ export type RunningServer = { port: number; close(): Promise<void> };
 
 export const createToken = (): string => randomBytes(32).toString('hex');
 
-const ROUTES: Record<string, string> = { '/status': 'GET', '/events': 'POST', '/command': 'POST' };
+const ROUTES: Record<string, string> = {
+  '/status': 'GET',
+  '/events': 'POST',
+  '/command': 'POST',
+  '/approval': 'POST',
+};
+
+/** Approvals carry the whole tool input, so the user can see all of it. */
+const APPROVAL_BYTES = 256 * 1024;
 
 function parseJson(text: string): unknown {
   try {
@@ -58,7 +69,8 @@ async function handle(
     return sendJson(response, 200, handlers.getStatus());
   }
 
-  const body = await readBody(request, NET.maxBodyBytes);
+  const limit = path === '/approval' ? APPROVAL_BYTES : NET.maxBodyBytes;
+  const body = await readBody(request, limit);
   if (!body.ok) return reject(request, response, body.status, 'bad body');
   const data = parseJson(body.text);
   if (path === '/events') {
@@ -66,6 +78,12 @@ async function handle(
     if (!event.success) return sendJson(response, 400, { ok: false, message: 'invalid event' });
     handlers.onEvent(event.data);
     return sendJson(response, 204);
+  }
+  if (path === '/approval') {
+    const asked = approvalRequestSchema.safeParse(data);
+    if (!asked.success) return sendJson(response, 400, { ok: false, message: 'invalid request' });
+    const allow = (await handlers.onApproval?.(asked.data)) ?? false;
+    return sendJson(response, 200, { allow });
   }
   const command = commandSchema.safeParse(data);
   if (!command.success) return sendJson(response, 400, { ok: false, message: 'invalid command' });

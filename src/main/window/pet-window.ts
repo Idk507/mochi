@@ -18,6 +18,8 @@ export type PetWindowOptions = {
   /** The window ended up somewhere that should be remembered. `corner` is set after drags. */
   onMoved(position: Point, corner?: Corner): void;
   onDragEnd(): void;
+  /** The window moved or changed size. */
+  onBoundsChange?(): void;
   isQuitting(): boolean;
 };
 
@@ -45,17 +47,15 @@ export function createPetWindow(options: PetWindowOptions) {
     if (resized) window.setResizable(false);
   };
 
+  /**
+   * Tucking away keeps the window: the page shrinks the pet to a small button, so there is
+   * always something to click to bring it back.
+   */
   const showOrHide = (): void => {
-    if (!ready || window.isDestroyed()) return;
-    if (!options.getSettings().visible) {
-      drag.end();
-      clicks.stop();
-      window.hide();
-    } else if (!window.isVisible()) {
-      window.showInactive();
-      window.setAlwaysOnTop(true, 'screen-saver');
-      clicks.start();
-    }
+    if (!ready || window.isDestroyed() || window.isVisible()) return;
+    window.showInactive();
+    window.setAlwaysOnTop(true, 'screen-saver');
+    clicks.start();
   };
 
   const cornerNow = (): Corner => {
@@ -134,6 +134,8 @@ export function createPetWindow(options: PetWindowOptions) {
     reloads += 1;
     if (!options.isQuitting() && reloads <= MAIN.rendererReloadLimit) window.webContents.reload();
   });
+  window.on('move', () => options.onBoundsChange?.());
+  window.on('resize', () => options.onBoundsChange?.());
   window.on('close', (event) => {
     if (options.isQuitting()) return;
     event.preventDefault();
@@ -155,6 +157,7 @@ export function createPetWindow(options: PetWindowOptions) {
     },
     setHitRegions: (regions: Rect[]): void => clicks.setRegions(regions),
     sendLayout: (): void => sendLayout(),
+    corner: (): Corner => cornerNow(),
     /** The overlay never takes focus, except while the panel needs the keyboard. */
     setPanelOpen(open: boolean): void {
       // Linux window managers ignore focus changes made after creation.

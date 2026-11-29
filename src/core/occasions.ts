@@ -74,7 +74,12 @@ export function candidatesFor(moment: Moment): Candidate[] {
   if (lateNightDue(moment)) add('lateNight');
   if (facts.welcomeBack) add('welcomeBack');
   add(greeting(moment));
-  if (change.turnEnded === 'ok') add('done', 'done');
+  if (change.turnEnded === 'ok') {
+    // A summary of the work beats a cheerful line.
+    const text = change.turnSummary;
+    if (text) list.push({ key: 'done', kind: 'done', vars, text });
+    else add('done', 'done');
+  }
   add(feeling ?? chatter(moment));
   return list;
 }

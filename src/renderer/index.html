@@ -54,9 +54,25 @@
             <canvas id="sprite" width="128" height="128" aria-hidden="true"></canvas>
           </button>
           <canvas id="effects" width="240" height="230" aria-hidden="true" hidden></canvas>
+          <button
+            id="chat-button"
+            type="button"
+            aria-label="Chat with Claude"
+            title="Chat (Ctrl or Cmd + Shift + M)"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 4h14v9H9l-4 3.5V13H3z" />
+            </svg>
+            <span id="chat-badge" hidden></span>
+          </button>
           <span id="waiting-badge" title="Still waiting for you" hidden>?</span>
         </div>
       </div>
+
+      <button id="peek" type="button" aria-label="Bring Mochi back" title="Bring Mochi back" hidden>
+        <canvas id="peek-face" width="44" height="44" aria-hidden="true"></canvas>
+        <span id="peek-dot" hidden></span>
+      </button>
 
       <section id="panel" role="dialog" aria-labelledby="panel-title" hidden>
         <header>
@@ -146,8 +162,10 @@
 
           <h2>Pets</h2>
           <div id="pets"></div>
-          <button id="hide-pet" type="button">Hide pet</button>
-          <p class="hint">Bring it back from the tray, or with /mochi:pet wake.</p>
+          <button id="hide-pet" type="button">Minimise</button>
+          <p class="hint">
+            Mochi shrinks to a small button. Click it, or press Ctrl or Cmd + Shift + H.
+          </p>
         </div>
       </section>
 

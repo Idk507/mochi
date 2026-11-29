@@ -8,7 +8,12 @@ import { bubbleIdSchema, hitRegionsSchema, interactSchema, isTrustedSender } fro
 import type { Logger } from './logger';
 import type { PetWindow } from './window/pet-window';
 
-export function registerIpc(controller: Controller, petWindow: PetWindow, logger: Logger): void {
+export function registerIpc(
+  controller: Controller,
+  petWindow: PetWindow,
+  logger: Logger,
+  toggleChat: () => void,
+): void {
   const trusted = (event: IpcMainEvent | IpcMainInvokeEvent): boolean => {
     const window = petWindow.browserWindow;
     return isTrustedSender(event, window.isDestroyed() ? null : window.webContents);
@@ -43,6 +48,7 @@ export function registerIpc(controller: Controller, petWindow: PetWindow, logger
   on(IPC.dragEnd, nothing, () => petWindow.endDrag());
   on(IPC.hitRegions, hitRegionsSchema, (regions) => petWindow.setHitRegions(regions));
   on(IPC.dismissBubble, bubbleIdSchema, (id) => controller.dismissBubble(id));
+  on(IPC.toggleChat, nothing, toggleChat);
 
   ipcMain.handle(IPC.command, (event, payload: unknown): CommandResponse => {
     const parsed = commandSchema.safeParse(payload);

@@ -31,7 +31,9 @@ var ACTIVITY = {
   sessionDropMs: 2 * HOUR,
   endedRemoveMs: 30 * SECOND,
   /** After this long, the wave softens to a calm waiting pose. */
-  waitingCalmMs: 30 * SECOND
+  waitingCalmMs: 30 * SECOND,
+  /** A tool running this long earns one check-in. */
+  longTaskMs: 90 * SECOND
 };
 var MOOD = {
   valenceHalfLifeMs: 4 * MINUTE,
@@ -2527,6 +2529,7 @@ var COMMANDS = [
   "focus",
   "set",
   "timer",
+  "chat",
   "stop"
 ];
 var commandSchema = strictObject({

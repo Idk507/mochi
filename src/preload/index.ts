@@ -1,6 +1,6 @@
 // Sandboxed preload: the only bridge between the renderer and the main process.
 import { contextBridge, ipcRenderer } from 'electron';
-import { IPC, type MochiApi, type PetAssets } from '../core/ipc';
+import { IPC, type ChatBadge, type MochiApi, type PetAssets } from '../core/ipc';
 import type { CommandResponse, PetSummary } from '../core/protocol';
 import type { Corner } from '../core/settings';
 import type { PetViewState } from '../core/types';
@@ -20,6 +20,10 @@ const api: MochiApi = {
     ipcRenderer.on(IPC.layout, (_event, corner: Corner) => listener(corner));
   },
   setPanelOpen: (open) => ipcRenderer.send(IPC.panelOpen, open),
+  toggleChat: () => ipcRenderer.send(IPC.toggleChat),
+  onChatBadge: (listener) => {
+    ipcRenderer.on(IPC.chatBadge, (_event, badge: ChatBadge) => listener(badge));
+  },
   interact: (interaction) => ipcRenderer.send(IPC.interact, interaction),
   dragStart: () => ipcRenderer.send(IPC.dragStart),
   dragEnd: () => ipcRenderer.send(IPC.dragEnd),

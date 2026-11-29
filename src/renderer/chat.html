@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mochi Chat</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/chat.css" />
+    <link rel="stylesheet" href="./styles/chat-messages.css" />
+  </head>
+  <body class="chat" data-side="left" data-docked="true">
+    <div id="card">
+      <header id="bar">
+        <div id="avatar-wrap">
+          <canvas id="avatar" width="64" height="64" aria-hidden="true"></canvas>
+        </div>
+        <div id="who">
+          <strong id="pet-name">Mochi</strong>
+          <span id="mood">here with you</span>
+        </div>
+        <button
+          id="voice"
+          class="icon"
+          type="button"
+          aria-pressed="false"
+          title="Read replies aloud"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 8h3l4-3.5v11L6 12H3zM13 7a4 4 0 010 6M15 5a7 7 0 010 10" />
+          </svg>
+        </button>
+        <button id="pop" class="icon" type="button" title="Pop out">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M11 4h5v5M16 4l-6 6M14 12v4H4V6h4" />
+          </svg>
+        </button>
+        <button id="reset" class="icon" type="button" title="New conversation">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+        </button>
+        <button id="minimize" class="icon" type="button" title="Tuck the chat away (Esc)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14h12" /></svg>
+        </button>
+      </header>
+
+      <div id="context">
+        <button id="folder" type="button">Choose a folder</button>
+        <div class="segmented" role="group" aria-label="How Claude may act">
+          <button id="mode-ask" type="button" title="Claude asks before changing anything">
+            Ask first
+          </button>
+          <button id="mode-plan" type="button" title="Claude looks and proposes, changing nothing">
+            Plan
+          </button>
+        </div>
+        <select id="model" aria-label="Model">
+          <option value="">Default</option>
+          <option value="haiku">Haiku</option>
+          <option value="sonnet">Sonnet</option>
+          <option value="opus">Opus</option>
+        </select>
+      </div>
+
+      <details id="setup">
+        <summary id="setup-summary">Checking Claude Code...</summary>
+        <ul id="checks"></ul>
+        <div class="row">
+          <button id="guide" class="chip" type="button" hidden>How to install Claude Code</button>
+          <button id="copy-sign-in" class="chip" type="button" hidden>Copy sign-in command</button>
+          <button id="install-plugin" class="chip primary" type="button" hidden>
+            Connect the pet
+          </button>
+          <button id="recheck" class="chip" type="button">Check again</button>
+        </div>
+        <p id="sign-in-help" class="hint" hidden>
+          Paste the command into a terminal and finish signing in yourself. Mochi never sees your
+          password or keys.
+        </p>
+        <label class="row">
+          <input id="start-at-login" type="checkbox" />
+          Start Mochi when I sign in to this computer
+        </label>
+      </details>
+
+      <main id="log" aria-live="polite">
+        <section id="hero">
+          <h1 id="hello">Hello</h1>
+          <p id="brief"></p>
+          <div id="quick">
+            <button
+              class="tile"
+              type="button"
+              data-prompt="Summarize what changed in this project recently."
+            >
+              <strong>What changed?</strong><span>Recent work, in short</span>
+            </button>
+            <button
+              class="tile"
+              type="button"
+              data-prompt="Run the tests and tell me briefly what happened."
+            >
+              <strong>Run tests</strong><span>You approve the command</span>
+            </button>
+            <button
+              class="tile"
+              type="button"
+              data-prompt="Find the most likely bug in my uncommitted changes."
+            >
+              <strong>Check my work</strong><span>Look for likely bugs</span>
+            </button>
+            <button
+              class="tile"
+              type="button"
+              data-prompt="Plan the next small step for this project."
+            >
+              <strong>Plan next step</strong><span>One thing to do now</span>
+            </button>
+          </div>
+          <div class="row" id="free">
+            <button class="chip" type="button" data-prompt="status">Status (free)</button>
+            <button class="chip" type="button" data-prompt="timer 25">Focus 25 min (free)</button>
+            <button class="chip" type="button" data-prompt="help">What can you do?</button>
+          </div>
+        </section>
+        <div id="items"></div>
+        <div id="draft" class="item claude" hidden></div>
+        <div id="typing" hidden><i></i><i></i><i></i><span id="doing">Thinking</span></div>
+      </main>
+
+      <section id="approvals" aria-label="Waiting for your approval"></section>
+
+      <form id="composer">
+        <textarea
+          id="prompt"
+          rows="1"
+          placeholder="Ask anything..."
+          aria-label="Message"
+        ></textarea>
+        <button id="send" class="round" type="submit" title="Send (Enter)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5L10 4.5l5 5" /></svg>
+        </button>
+        <button id="stop" class="round" type="button" title="Stop" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6h8v8H6z" /></svg>
+        </button>
+      </form>
+      <footer>
+        <button id="continue" type="button" hidden>Copy command to continue in terminal</button>
+        <span id="foot-note">Uses your Claude usage. Not saved.</span>
+      </footer>
+    </div>
+    <span id="tail" aria-hidden="true"></span>
+    <script type="module" src="./chat.ts"></script>
+  </body>
+</html>

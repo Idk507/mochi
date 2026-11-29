@@ -2461,7 +2461,9 @@ var ACTIVITY = {
   sessionDropMs: 2 * HOUR,
   endedRemoveMs: 30 * SECOND,
   /** After this long, the wave softens to a calm waiting pose. */
-  waitingCalmMs: 30 * SECOND
+  waitingCalmMs: 30 * SECOND,
+  /** A tool running this long earns one check-in. */
+  longTaskMs: 90 * SECOND
 };
 var MOOD = {
   valenceHalfLifeMs: 4 * MINUTE,
@@ -2535,6 +2537,7 @@ var COMMANDS = [
   "focus",
   "set",
   "timer",
+  "chat",
   "stop"
 ];
 var commandSchema = strictObject({
@@ -3071,6 +3074,7 @@ Usage: mochi <command>
   switch <id>           Change pet
   quiet [on|off]        Silence speech bubbles (no argument toggles)
   focus [on|off]        Focus mode (no argument toggles)
+  chat                  Open the chat with Claude
   timer [minutes|off]   Focus timer (25 minutes by default)
   wear <item|auto|none> Dress the pet: headphones, beanie, flower, party-hat,
                         halo, wizard-hat, crown
@@ -4046,7 +4050,8 @@ async function dispatch(name, args, io) {
     case "focus":
     case "set":
     case "timer":
-    case "wear": {
+    case "wear":
+    case "chat": {
       const parsed = parseControl(name, args);
       if ("command" in parsed) return runControl(io, parsed.command);
       io.err(`Usage: ${parsed.usage}`);
