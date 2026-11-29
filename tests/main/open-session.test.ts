@@ -1,5 +1,5 @@
 // Opening a Claude Code session from the chat.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { ChatState } from '../../src/core/chat';
@@ -21,7 +21,9 @@ const ID = '1234abcd-0000-4000-8000-000000000001';
 describe('finding a session folder', () => {
   it('walks real folders, using names only', () => {
     // Names with dashes, dots and spaces all encode to dashes, so the disk decides.
-    const base = tempDir('open');
+    // The walk matches real folder names, and Windows may report the temp folder in its short
+    // form (RUNNER~1), so resolve it first.
+    const base = realpathSync.native(tempDir('open'));
     const project = join(base, 'my-app', '.claude', 'work trees', 'a.b');
     mkdirSync(project, { recursive: true });
     mkdirSync(join(base, 'my'), { recursive: true });
