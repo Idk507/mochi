@@ -7,6 +7,7 @@ your own Claude Code to do things.
 - [What you need](#what-you-need)
 - [Step 1: install](#step-1-install)
 - [Step 2: connect Claude](#step-2-connect-claude)
+- [Using it with Codex](#using-it-with-codex)
 - [Step 3: meet your pet](#step-3-meet-your-pet)
 - [Step 4: chat with Claude](#step-4-chat-with-claude)
 - [Step 5: make it yours](#step-5-make-it-yours)
@@ -84,6 +85,31 @@ $claude = (Get-ChildItem "$env:APPDATA\Claude\claude-code" -Recurse -Depth 2 -Fi
 & $claude plugin marketplace add .
 & $claude plugin install mochi@mochi-pet
 ```
+
+## Using it with Codex
+
+The pet can follow Codex sessions too. You need a recent Codex with plugin support (tried with
+0.171 on Windows). Install the desktop app (Step 1), then in a terminal:
+
+```bash
+codex plugin marketplace add Idk507/mochi
+codex plugin add mochi@mochi-pet
+```
+
+Codex runs a plugin's hooks only after you review and trust them: run `/hooks` in Codex, or open
+**Settings > Hooks** in the desktop app. Then start a new session. An update to Mochi asks for
+trust again.
+
+What differs from Claude Code:
+
+- **No pass or fail for commands.** Codex does not tell hooks how a command ended, so the pet
+  shows tests running but neither celebrates nor worries, and ignores commits and pushes.
+- A task you interrupt shows as busy until the pet's timeout.
+- One-off `codex exec` runs can end before the final "done" reaches the pet.
+- The chat beside the pet still uses Claude Code, and `/mochi:pet` is replaced by asking Codex,
+  for example "start a Mochi focus timer".
+
+Mochi is not in OpenAI's public plugin directory, which does not accept plugins with hooks.
 
 ## Step 3: meet your pet
 

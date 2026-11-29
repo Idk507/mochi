@@ -1,0 +1,25 @@
+{
+  "name": "mochi",
+  "version": "1.0.0",
+  "description": "An animated desktop pet that shows what your Codex sessions are doing. Everything stays on your machine.",
+  "author": {
+    "name": "Mochi contributors",
+    "url": "https://github.com/Idk507/mochi"
+  },
+  "homepage": "https://github.com/Idk507/mochi",
+  "repository": "https://github.com/Idk507/mochi",
+  "license": "MIT",
+  "hooks": "./hooks/codex.json",
+  "skills": "./codex-skills/",
+  "interface": {
+    "displayName": "Mochi",
+    "shortDescription": "A desktop pet for your agent",
+    "longDescription": "Mochi floats on your desktop and shows what your sessions are doing: thinking, working, waiting for you or finished. Needs the Mochi desktop app from the repository. Not affiliated with OpenAI.",
+    "developerName": "Mochi contributors",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/Idk507/mochi",
+    "privacyPolicyURL": "https://github.com/Idk507/mochi/blob/main/plugin/PRIVACY.md",
+    "logo": "./icon.png",
+    "composerIcon": "./icon.png"
+  }
+}

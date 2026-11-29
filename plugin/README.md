@@ -109,6 +109,12 @@ Add this to your Claude Code settings, with the absolute path of your Mochi fold
 Report problems, including security problems that are safe to share publicly, at
 [GitHub issues](https://github.com/Idk507/mochi/issues).
 
+## Codex files
+
+`.codex-plugin/`, `hooks/codex.json` and `codex-skills/` are read only by OpenAI's Codex, so the
+same pet can follow it. Claude Code does not load them. See the
+[main guide](https://github.com/Idk507/mochi#using-it-with-codex).
+
 ## Install from a source checkout
 
 For development, run from the project folder:

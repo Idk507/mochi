@@ -20,12 +20,17 @@ export async function bundleHook(directory: string): Promise<string> {
 }
 
 /** `input: null` leaves stdin open. */
-export function runHook(hook: string, home: string, input: string | Buffer | null) {
+export function runHook(
+  hook: string,
+  home: string,
+  input: string | Buffer | null,
+  args: string[] = [],
+) {
   return new Promise<Result>((resolve, reject) => {
     const env: NodeJS.ProcessEnv = { ...process.env, MOCHI_HOME: home };
     delete env['CLAUDE_PROJECT_DIR'];
     const started = performance.now();
-    const child = spawn(process.execPath, [hook], { env });
+    const child = spawn(process.execPath, [hook, ...args], { env });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk: Buffer) => (stdout += chunk.toString()));

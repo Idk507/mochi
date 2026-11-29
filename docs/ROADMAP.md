@@ -112,6 +112,12 @@ without editing settings by hand.
 - [ ] One-command installers _(written; not run on a clean machine)_
 - [ ] Release workflow _(written; never triggered)_
 
+## Phase 6e — Codex
+- [x] Codex manifest, hooks, skill and marketplace; payload translation (Codex 0.171, Windows,
+  stand-in model)
+- [ ] A real interactive Codex session, including the trust step and a permission prompt
+- [ ] macOS and Linux
+
 ## Phase 7 — Release
 - [ ] electron-builder installers (Windows, macOS, Linux), auto-start on login (opt-in) _(configured)_
 - [ ] README with GIF demo, architecture diagram, privacy section _(no GIF yet)_

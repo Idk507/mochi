@@ -2601,6 +2601,49 @@ function autoStart(paths, now) {
   return true;
 }
 
+// src/hook/codex.ts
+var isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var SAME_AS = {
+  apply_patch: "Edit",
+  request_user_input: "AskUserQuestion",
+  spawn_agent: "Agent",
+  update_plan: "TodoWrite"
+};
+function patchedFile(patch) {
+  return /^\*\*\* (?:Add|Update|Delete) File: (.+?)[ \t\r]*$/m.exec(patch)?.[1];
+}
+function patchFailed(response) {
+  const match = typeof response === "string" ? /^Exit code: (\d+)/.exec(response) : null;
+  return match !== null && match[1] !== "0";
+}
+function toolInput(tool, input, finished, shell) {
+  if (tool === "apply_patch") {
+    const command = input["command"];
+    const file = typeof command === "string" ? patchedFile(command) : void 0;
+    return file ? { file_path: file } : {};
+  }
+  if (tool === "update_plan") return { todos: input["plan"] };
+  if (shell && finished) return {};
+  return input;
+}
+function fromCodex(input, platform) {
+  if (!isRecord(input)) return input;
+  const tool = input["tool_name"];
+  if (typeof tool !== "string") return input;
+  const event = input["hook_event_name"];
+  const finished = event === "PostToolUse";
+  const shell = tool === "Bash" ? platform === "win32" ? "PowerShell" : "Bash" : "";
+  const given = input["tool_input"];
+  const failed = finished && tool === "apply_patch" && patchFailed(input["tool_response"]);
+  return {
+    ...input,
+    hook_event_name: failed ? "PostToolUseFailure" : event,
+    tool_name: shell || (Object.hasOwn(SAME_AS, tool) ? SAME_AS[tool] : tool),
+    tool_input: isRecord(given) ? toolInput(tool, given, finished, shell) : void 0,
+    tool_response: void 0
+  };
+}
+
 // src/hook/deliver.ts
 var import_node_http = require("node:http");
 function postEvent(info, event, timeoutMs) {
@@ -3427,7 +3470,8 @@ async function main() {
   if (process.stdin.isTTY) return;
   const raw = await readStdin(process.stdin, HOOK.maxStdinBytes);
   if (raw === null) return;
-  const event = normalize(JSON.parse(raw), { ts, projectDir: process.env["CLAUDE_PROJECT_DIR"] });
+  const input = JSON.parse(raw);
+  const event = process.argv[2] === "codex" ? normalize(fromCodex(input, process.platform), { ts }) : normalize(input, { ts, projectDir: process.env["CLAUDE_PROJECT_DIR"] });
   if (event) await send(event);
 }
 process.on("uncaughtException", quit);

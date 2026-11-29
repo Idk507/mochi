@@ -103,3 +103,13 @@ Append a new entry whenever a significant technical choice is made or changed. N
   answers are instant and cost nothing.
 - **Install:** scripts for a source install, and a tag-triggered workflow that drafts unsigned
   installers.
+
+### D15 — The same pet follows Codex
+- **Date:** 2026-11-29 (user asked)
+- **Decision:** one plugin folder serves both. Codex gets its own manifest, hooks file and skill;
+  its hooks run the same bundle with the argument `codex`, which translates the payload first.
+- **Honesty:** Codex reports no exit status to hooks, so the pet claims no result for commands.
+  Reading the session transcript to find one was rejected under golden rule 2.
+- **Distribution:** a GitHub marketplace. OpenAI's public directory does not accept plugins with
+  hooks.
+- **Not covered:** the chat stays Claude Code only.

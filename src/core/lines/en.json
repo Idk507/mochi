@@ -180,16 +180,16 @@
   },
   "alert": {
     "new": [
-      "Claude needs you in {project}.",
+      "You are needed in {project}.",
       "Psst! {project} is waiting.",
       "Your turn in {project}.",
       "A question for you in {project}.",
-      "Claude has a question for you.",
+      "There is a question for you.",
       "Quick check needed in {project}.",
       "{tool} is waiting for your OK.",
       "Over here! Input needed.",
       "Waving at you: {project}.",
-      "Claude is waiting on you.",
+      "Waiting on you.",
       "A decision is ready for you.",
       "Tap tap! {project} needs a look.",
       "{project} could use an answer."
@@ -260,7 +260,7 @@
     "new": [
       "Done in {project}!",
       "All finished. Take a look?",
-      "Claude wrapped up {project}.",
+      "{project} is wrapped up.",
       "Ready for you in {project}.",
       "That turn is complete.",
       "Finished! Come see.",

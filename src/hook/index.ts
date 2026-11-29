@@ -3,6 +3,7 @@ import { HOOK } from '../core/config';
 import type { PetEvent } from '../core/events';
 import { dataPaths } from '../shared/paths';
 import { autoStart } from './autostart';
+import { fromCodex } from './codex';
 import { postEvent } from './deliver';
 import { readDaemonInfo } from './files';
 import { limitsFor, type Limits } from './limits';
@@ -42,7 +43,12 @@ async function main(): Promise<void> {
   if (process.stdin.isTTY) return;
   const raw = await readStdin(process.stdin, HOOK.maxStdinBytes);
   if (raw === null) return;
-  const event = normalize(JSON.parse(raw), { ts, projectDir: process.env['CLAUDE_PROJECT_DIR'] });
+  const input: unknown = JSON.parse(raw);
+  // `plugin/hooks/codex.json` passes `codex`. Codex sets no project folder, so `cwd` names it.
+  const event =
+    process.argv[2] === 'codex'
+      ? normalize(fromCodex(input, process.platform), { ts })
+      : normalize(input, { ts, projectDir: process.env['CLAUDE_PROJECT_DIR'] });
   if (event) await send(event);
 }
 

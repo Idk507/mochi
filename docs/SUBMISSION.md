@@ -7,8 +7,29 @@ Checked against these pages on 2026-11-29. Read them again if some time has pass
 [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy),
 [directory terms](https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms).
 
+## Result: this plugin needs a Verified organization
+
+**Validate** was run on 2026-11-29 (`main` at `63ebafa`) from an organization that is not
+Verified: 2 blocking findings, 6 marked "will be refused", 9 warnings. Nothing was submitted.
+
+| Finding | Meaning |
+|---|---|
+| Blocking: command hooks | Only Verified organizations may ship hooks, of any type |
+| Blocking: restricted files (`dist/cli.js` named) | Scripts are accepted only from Verified organizations |
+| Will be refused: scripts, local credential, runnable image | Follow from the hook and CLI (`dist/hook.js` reads the local token) |
+| Will be refused: name | `mochi` is already the name of a directory connector, so a new name is needed |
+| Warning: download-and-run command | The install commands in the README |
+
+The pet cannot react without hooks, so the choices are:
+
+1. Request **Verified** for the organization (paid plan and a proven domain; Anthropic decides),
+   rename the plugin, then validate again.
+2. Skip the directory and share the repository's own marketplace:
+   `/plugin marketplace add Idk507/mochi`, then `/plugin install mochi@mochi-pet`.
+
 ## Before you start
 
+- A Verified organization (see above).
 - A paid Claude plan (Pro, Max, Team or Enterprise).
 - GitHub connected on claude.ai with an account that can push to `Idk507/mochi`.
 - The latest changes pushed to `main`.
@@ -49,10 +70,10 @@ Use these if the form or a review asks.
 
 | Point | Why | If it happens |
 |---|---|---|
-| Hooks run a JavaScript file | The validator reads only shell scripts, so a reviewer checks it | Expected; wait for the review |
+| Hooks run a JavaScript file | The validator reads only shell scripts, so a reviewer checks it | Once Verified, wait for the review |
 | Hook can start the desktop app | It runs a program outside the plugin folder (disclosed in the README) | Make auto-start off by default |
 | `hatch-pet` draws images | The policy restricts AI image generation; it is unclear whether scripted pixel art counts | Ask directory@anthropic.com, or remove the skill |
-| Name `mochi` | Names must be unique, including look-alikes | Choose another name; the commands change with it |
+| Name `mochi` | Taken by a directory connector | Choose another name; the commands change with it |
 | "Couldn't validate that repository" | Possibly the line-ending rule in `.gitattributes` | Remove `eol=lf` and keep line endings stable another way |
 
 ## Terms you accept by submitting

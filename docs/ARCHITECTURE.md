@@ -94,7 +94,8 @@ plugin/
 └─ dist/{hook,cli}.js          # built artifacts (committed: installed plugins cannot build)
 ```
 The local marketplace manifest is `.claude-plugin/marketplace.json` at the project root
-(install id `mochi@mochi-pet`).
+(install id `mochi@mochi-pet`). The same folder also serves Codex (§4b): `.codex-plugin/`,
+`hooks/codex.json` and `codex-skills/`.
 - Plugin skills and commands are always namespaced as `/<plugin>:<name>`, so the commands are
   `/mochi:pet` and `/mochi:hatch-pet`, not `/pet` and `/hatch-pet`.
 - `commands/*.md` still loads, but the docs call it the older format and recommend `skills/`.
@@ -250,6 +251,27 @@ Both skills set `disable-model-invocation: true`, so the plugin adds nothing to 
 **Known gaps:** internal agents in `--agent` sessions report a non-empty `agent_type`, so the
 `SubagentStop` filter misses them; `TaskCompleted` also fires when a teammate ends a turn with
 tasks in progress.
+
+### 4b. Codex hook mapping (D15)
+
+Checked on 2026-11-29 against <https://learn.chatgpt.com/docs/hooks.md> and captured from Codex
+0.171.0-alpha on Windows, using a throwaway `CODEX_HOME` and a local stand-in model.
+
+- `plugin/.codex-plugin/plugin.json` points at `hooks/codex.json` and `codex-skills/`; Codex then
+  loads neither the Claude Code hooks nor its skills. Marketplace: `.agents/plugins/marketplace.json`.
+- `command` is one string. `${PLUGIN_ROOT}` expanded on Windows; `async: true` runs in the
+  background. Hooks are skipped until the user trusts them.
+- Events used: `SessionStart`, `SessionEnd`, `UserPromptSubmit`, `PreToolUse`,
+  `PermissionRequest`, `PostToolUse`, `PreCompact`, `SubagentStop`, `Stop`. `Interrupt` is unused.
+- The shell tool is reported as `Bash` with `tool_input.command`, and on Windows runs PowerShell.
+- `PostToolUse` also fires for failed commands, and `tool_response` is the output text with **no
+  exit status**. So `codex.ts` drops the command from finished shell calls: no pass, fail, commit
+  or push is ever claimed. Reading the transcript for the status was rejected (privacy).
+- `apply_patch` carries the patch in `tool_input.command`; its response starts `Exit code: N`.
+- `request_user_input` seen in `PreToolUse` → `needs_input`. `update_plan` (todo counts) and
+  `spawn_agent` come from the docs and were not captured, nor was `PermissionRequest`.
+- In `codex exec`, an async `Stop` is cut off when the process exits (a waited-for `Stop`
+  arrived 3 of 3 times). Kept async so Codex never waits; interactive sessions are unverified.
 
 ## 5. Activity state machine (per session)
 

@@ -11,6 +11,9 @@ file path or a tool's output. The hook reads it in memory and keeps only: event 
 subagent id, project folder name (not the path), tool name, command category, test or build pass
 or fail, exit code, file extension, prompt length as a number, task counts and task ids.
 
+With OpenAI's Codex the same rules apply. The hook does not open the session transcript whose
+location Codex passes to it.
+
 ## Where it goes
 
 Those signals go to the Mochi app on `127.0.0.1` (your own computer), protected by a local token.
