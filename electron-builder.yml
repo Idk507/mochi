@@ -9,6 +9,8 @@ files:
   - package.json
 extraResources:
   # Lets an installed app add its plugin and answer approvals.
+  - from: dist/approve.js
+    to: connect/approve.js
   - from: plugin
     to: connect/plugin
   - from: .claude-plugin

@@ -242,9 +242,10 @@ node plugin/dist/cli.js start
 
 ## Privacy
 
-- The hook sends only derived signals to the app on `127.0.0.1`: event type, session id, project
-  folder name, tool name, command category, pass or fail, exit code, file extension, counts and
-  task ids. Prompts, commands, paths, file contents, output and task titles never leave the hook.
+- The hook sends only derived signals to the app on `127.0.0.1`: event type, session and subagent
+  ids, project folder name, tool name, command category, pass or fail, exit code, file extension,
+  prompt length as a number, counts and task ids. Prompts, commands, paths, file contents, output
+  and task titles never leave the hook. Full policy: [plugin/PRIVACY.md](plugin/PRIVACY.md).
 - The chat is the one exception: what you type there goes to your own Claude Code. It is kept in
   memory only, never logged or saved by Mochi. Claude Code keeps its own session history as usual.
 - To open a followed session, Mochi matches folder names under Claude Code's project list. It does
@@ -289,4 +290,4 @@ If you plan to offer Mochi to others as a product, read
 
 ## License
 
-MIT
+MIT. Mochi is an independent project, not affiliated with or endorsed by Anthropic.

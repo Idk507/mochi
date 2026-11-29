@@ -74,7 +74,8 @@
 - `locate.ts` finds Claude Code (`MOCHI_CLAUDE`, `PATH`, usual folders, the desktop app's copy).
 - `runner.ts` runs one turn; the prompt goes through stdin. `core/chat.ts` parses the stream.
 - `approve.js` → `POST /approval` (token required, 256 KB limit) → shown only if it comes from
-  the running chat session → `{ allow }`. It times out after 110 s as a deny.
+  the running chat session → `{ allow }`. It times out after 110 s as a deny. It is built to
+  `dist/approve.js`, outside `plugin/`, because the plugin never registers or runs it.
 - Print mode skips Claude Code's folder trust prompt, so Mochi asks before accepting a folder.
   Allow rules in the user's own settings still apply without asking.
 - The conversation lives in memory. Closing the window hides it; quitting forgets it.

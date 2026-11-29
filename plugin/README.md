@@ -1,115 +1,132 @@
-# Mochi plugin for Claude Code
+# Mochi
 
-Hooks that tell the Mochi desktop pet what your sessions are doing, plus the `/mochi:pet` command.
+Mochi is a small animated pet that floats on your desktop and shows what your Claude Code
+sessions are doing: thinking, working, waiting for your answer, finished or stuck. It reacts to
+passing and failing tests, keeps a focus timer, and grows a bond with you. It never nags and never
+guilt-trips.
 
-## Before you start
+This plugin is the link between Claude Code and the pet. It is made for **Claude Code on your own
+computer** (Windows, macOS or Linux). It is an independent open source project, not affiliated
+with or endorsed by Anthropic.
 
-- Node.js on your `PATH` (`node --version`). 22.12 or newer is needed to build the app.
-- Build everything from the Mochi project folder:
+## You need the desktop app
 
-```
-npm install
-npx install-electron
-npm run build
-npm start
-```
+The plugin only sends status signals. The pet itself is a separate desktop app from
+[the same repository](https://github.com/Idk507/mochi). Without the app, nothing appears on
+screen. You also need Node.js 22.12 or newer and Git.
 
-Running the app once records how to start it again (`launch.json` in `~/.mochi`, or
-`%USERPROFILE%\.mochi`), so the hooks and `mochi start` can open it for you.
+**Windows** (PowerShell):
 
-The plugin needs `plugin/dist/hook.js` and `plugin/dist/cli.js`. `npm run build:bridge` creates both.
-
-## Install
-
-Run these from the Mochi project folder. Quote the path if it contains spaces.
-
-### Option A: try it for one session
-
-```
-claude --plugin-dir ./plugin
+```powershell
+irm https://raw.githubusercontent.com/Idk507/mochi/main/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-### Option B: install from the local marketplace
+**macOS or Linux:**
 
-```
-claude plugin marketplace add .
-claude plugin install mochi@mochi-pet
-```
-
-Inside a session the same steps are `/plugin marketplace add <project folder>` and
-`/plugin install mochi@mochi-pet`. Start a new session (or run `/reload-plugins`) afterwards.
-
-To remove it: `claude plugin marketplace remove mochi-pet`.
-
-### Option C: hooks in settings.json, without the plugin
-
-Use this **instead of** the plugin, never together with it (every event would be sent twice).
-Add the following to `.claude/settings.json` in a project, or to your user settings, and replace
-`C:/path/to/mochi` with the absolute path of the project folder (forward slashes work on Windows).
-`args` starts `node` directly, so spaces in the path need no extra quoting.
-
-```json
-{
-  "hooks": {
-    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "SessionEnd": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"] }] }],
-    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "PreToolUse": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "PermissionRequest": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "PostToolUse": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "PostToolUseFailure": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "Notification": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "Stop": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "StopFailure": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "PreCompact": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "TaskCreated": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }],
-    "TaskCompleted": [{ "hooks": [{ "type": "command", "command": "node", "args": ["C:/path/to/mochi/plugin/dist/hook.js"], "async": true }] }]
-  }
-}
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Idk507/mochi/main/install.sh
+sh install.sh
 ```
 
-## Commands
+Read a script before running it. It puts the project in a `Mochi` folder in your home folder,
+downloads its packages and the Electron runtime, builds the app and starts it. The plugin itself
+downloads nothing. Then start a new Claude Code session.
 
-`/mochi:pet [status|switch <id>|quiet|focus|timer|wear <item>|wake|tuck]` (plugin skills are
-namespaced).
+Windows has been tried on a real desktop. On macOS and Linux the code builds and its tests pass,
+but the windows have not been tried yet.
 
-The same CLI works in a terminal: `node plugin/dist/cli.js help`, or `mochi help` after `npm link`.
+## Examples
+
+| Type or do this | What happens |
+|---|---|
+| Ask Claude to run your tests | The pet works along, then celebrates a pass or looks worried about a failure |
+| Leave a permission prompt open | The pet waves to say a session needs you |
+| `/mochi:pet status` | Shows the pet's mood, bond and the sessions it follows |
+| `/mochi:pet timer 25` | Starts a 25 minute focus timer |
+| `/mochi:pet switch bolt` | Changes to another pet |
+| `/mochi:hatch-pet a sleepy teal axolotl` | Claude designs and draws a new pet of your own |
+
+All `/mochi:pet` commands:
+`status`, `switch <id>`, `quiet`, `focus`, `timer [minutes|off]`, `wear <item>`, `wake`, `tuck`.
+
+## What this plugin runs
+
+| Part | When | What it does |
+|---|---|---|
+| `dist/hook.js` | On `SessionStart`, `SessionEnd`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PostToolUseFailure`, `Notification`, `Stop`, `StopFailure`, `SubagentStop`, `PreCompact`, `TaskCreated` and `TaskCompleted` | Reads the event, reduces it to the signals listed under Privacy, and posts them to the app on `127.0.0.1` |
+| `dist/cli.js` | When you type `/mochi:pet`, and at the end of `/mochi:hatch-pet` | Talks to the app on `127.0.0.1`; can start or stop it; checks pet files |
+| `skills/hatch-pet/lib` | When you type `/mochi:hatch-pet` | Claude writes a short script that uses this library to draw pixel art into `.mochi/pets` in your home folder |
+
+- **The hook never decides anything.** It prints nothing and always exits 0, so it cannot approve,
+  deny or change what Claude does. It runs in the background, except at `SessionEnd`, where Claude
+  Code waits at most 150 ms. Background hooks give up after 2 s.
+- **It can start the app.** If the app is not running, a hook opens it, using the command the app
+  saved in `.mochi/launch.json` the last time it ran. Quitting from the tray pauses this. To turn
+  it off for good, untick *Start with Claude Code* in the tray menu, or run
+  `node <Mochi folder>/plugin/dist/cli.js set autoStart=false` in a terminal.
+- **Files it touches.** The hook reads `daemon.json` and `launch.json` in `.mochi` and writes one
+  timestamp file, `autostart.stamp`, so the app is not started twice. The `doctor` check writes a
+  test file in `.mochi` and removes it.
+- **Readable code.** `dist/hook.js` and `dist/cli.js` are not minified. They are generated from
+  [`src/`](https://github.com/Idk507/mochi/tree/main/src) with esbuild by `npm run build:bridge`.
+
+The desktop app has its own features, including an optional chat that runs your own Claude Code
+and a setup button that installs this plugin. Those are described in the
+[main guide](https://github.com/Idk507/mochi#readme).
+
+## Privacy
+
+The hook receives each event from Claude Code, including your prompt or a tool's input, and keeps
+only these: event type, session id, subagent id, project folder name (not the path), tool name,
+command category, test or build pass or fail, exit code, file extension, prompt length as a
+number, task counts and task ids. They go to `127.0.0.1` with a local token and nowhere else.
+Prompt text, commands, file paths, file contents, output and task titles are never sent or saved.
+
+No account, cloud service or telemetry. Details: [PRIVACY.md](PRIVACY.md).
 
 ## Optional: status line pet
 
-Add to your Claude Code settings, with your own absolute path:
+Add this to your Claude Code settings, with the absolute path of your Mochi folder:
 
 ```json
 {
   "statusLine": {
     "type": "command",
-    "command": "node \"C:/path/to/mochi/plugin/dist/cli.js\" statusline"
+    "command": "node \"C:/path/to/Mochi/plugin/dist/cli.js\" statusline"
   }
 }
 ```
 
-## Privacy
+## Troubleshooting and support
 
-The hook sends only derived signals to `127.0.0.1`: event type, session id, project folder name,
-tool name, command category, test or build pass/fail, exit code, file extension, counts and task
-ids. Prompts, commands, file paths, file contents, output and task titles are never sent.
+| Problem | Try |
+|---|---|
+| The pet ignores a session | Start a **new** session, then check `/plugin` shows `mochi` enabled |
+| "Mochi is not running" | Start the app, or run `node <Mochi folder>/plugin/dist/cli.js start` |
+| Anything else | `node <Mochi folder>/plugin/dist/cli.js doctor`; `claude --debug` shows whether hooks run |
 
-## Behaviour to know about
+Report problems, including security problems that are safe to share publicly, at
+[GitHub issues](https://github.com/Idk507/mochi/issues).
 
-- The hook prints nothing and always exits 0. Claude Code does not wait for it, except at
-  `SessionEnd`, where it gives up after 150 ms. Background hooks give up after 2 s. If the pet is
-  not running, events are dropped.
-- With auto-start on, a hook opens the app when it is not running. `mochi stop` or Quit in the
-  tray pauses this until you start Mochi again. Turn it off for good with
-  `mochi set autoStart=false`.
-- Hooks run in the background (`async`), except `SessionEnd`.
+## Install from a source checkout
 
-## Troubleshooting
+For development, run from the project folder:
 
-```
-node plugin/dist/cli.js doctor
-npm run hook:simulate
+```bash
+claude --plugin-dir ./plugin
 ```
 
-`claude --debug` shows whether the hooks run.
+or add the local marketplace:
+
+```bash
+claude plugin marketplace add .
+claude plugin install mochi@mochi-pet
+```
+
+To remove it: `claude plugin marketplace remove mochi-pet`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled third-party code is listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -14,11 +14,12 @@ await build({
   outfile: join(root, 'plugin', 'dist', 'hook.js'),
 });
 
-// Used only by Mochi's own chat sessions, to ask the user before Claude acts.
+// Used only by the app's own chat sessions, to ask the user before Claude acts. It is part of
+// the app, not the plugin, so it is built outside `plugin/`.
 await build({
   ...shared,
   entryPoints: [join(root, 'src', 'hook', 'approve.ts')],
-  outfile: join(root, 'plugin', 'dist', 'approve.js'),
+  outfile: join(root, 'dist', 'approve.js'),
 });
 
 const cli = join(root, 'dist', 'cli.js');
@@ -32,4 +33,4 @@ const pluginCli = join(root, 'plugin', 'dist', 'cli.js');
 copyFileSync(cli, pluginCli);
 chmodSync(cli, 0o755);
 chmodSync(pluginCli, 0o755);
-console.log('Built plugin/dist/hook.js, plugin/dist/cli.js and dist/cli.js');
+console.log('Built plugin/dist/hook.js, plugin/dist/cli.js, dist/cli.js and dist/approve.js');

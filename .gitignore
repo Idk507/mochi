@@ -9,4 +9,3 @@ coverage/
 !plugin/dist/
 !plugin/dist/hook.js
 !plugin/dist/cli.js
-!plugin/dist/approve.js

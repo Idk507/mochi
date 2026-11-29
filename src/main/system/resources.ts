@@ -21,7 +21,7 @@ export function resolveResources({ isPackaged, resourcesPath, mainDir }: Resourc
     /** Where `plugin/` and the marketplace file live, for installing the plugin. */
     pluginRoot: isPackaged ? join(resourcesPath, 'connect') : root,
     approveHook: isPackaged
-      ? join(resourcesPath, 'connect', 'plugin', 'dist', 'approve.js')
-      : join(root, 'plugin', 'dist', 'approve.js'),
+      ? join(resourcesPath, 'connect', 'approve.js')
+      : join(root, 'dist', 'approve.js'),
   };
 }
