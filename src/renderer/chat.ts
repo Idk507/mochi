@@ -2,6 +2,7 @@
 import type { ChatApi, ChatMode, ChatModel, ChatState } from '../core/chat';
 import { createHeader } from './chat/header';
 import { createMessages } from './chat/messages';
+import { createSessionMenu } from './chat/sessionMenu';
 import { createSetup } from './chat/setup';
 import { createVoice } from './chat/voice';
 import { folderLabel } from './logic/chatView';
@@ -17,6 +18,7 @@ function start(api: ChatApi): void {
   const messages = createMessages(api);
   const setup = createSetup(api);
   const voice = createVoice();
+  const sessionMenu = createSessionMenu(api);
   let state: ChatState | null = null;
 
   const submit = (text: string): boolean => {
@@ -47,6 +49,7 @@ function start(api: ChatApi): void {
     messages.update(next);
     setup.update(next);
     voice.update(next);
+    sessionMenu.update(next);
   }
 
   form.addEventListener('submit', (event) => {
@@ -62,7 +65,8 @@ function start(api: ChatApi): void {
     form.requestSubmit();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') api.minimize();
+    // Escape closes the menu first, and only then the chat.
+    if (event.key === 'Escape' && !sessionMenu.close()) api.minimize();
   });
   for (const button of presets) {
     button.addEventListener('click', () => void submit(button.dataset['prompt'] ?? ''));
@@ -106,6 +110,7 @@ function start(api: ChatApi): void {
   api.onView((view) => {
     header.view(view);
     messages.view(view);
+    sessionMenu.view(view);
   });
   api.onUpdate(render);
   void api.state().then(render);

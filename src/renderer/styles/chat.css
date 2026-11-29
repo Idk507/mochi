@@ -163,6 +163,31 @@ body[data-docked='false'] #bar {
   color: var(--surface);
 }
 
+/* Choices for the "open in Claude Code" arrow. */
+#session-menu {
+  position: absolute;
+  top: 62px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 280px;
+  max-height: 220px;
+  padding: 8px;
+  overflow-y: auto;
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 6px 14px var(--shadow);
+  font-size: 12px;
+}
+
+.chat #session-menu button {
+  padding: 6px 11px;
+  text-align: left;
+}
+
 #context {
   display: flex;
   gap: 6px;

@@ -6,6 +6,7 @@ import type { Command, CommandResponse } from '../../core/protocol';
 import type { Settings } from '../../core/settings';
 import type { Interaction, PetViewState } from '../../core/types';
 import { createApprovals } from './approvals';
+import type { OpenRequest, OpenResult } from './open-session';
 import type { Runner, RunningTurn } from './runner';
 import { resumeCommand, signInCommand } from './setup';
 import { createTranscript } from './transcript';
@@ -25,6 +26,7 @@ export type ChatDeps = {
   platform: NodeJS.Platform;
   pet: PetControl;
   rng?: () => number;
+  open(request: OpenRequest): OpenResult;
   check(): Promise<ClaudeStatus>;
   install(claude: string): Promise<{ ok: boolean; message: string }>;
   getSettings(): Settings;
@@ -166,6 +168,29 @@ export function createChatController(deps: ChatDeps) {
     },
     decide(id: string, allow: boolean): void {
       approvals.decide(id, allow);
+    },
+    /**
+     * Opens this conversation, the chat folder, or a followed session in Claude Code. Only ids
+     * the pet currently knows are accepted.
+     */
+    openSession(target: string): OpenResult | null {
+      if (!claude.path) return null;
+      const folder = deps.getSettings().chatFolder;
+      let request: OpenRequest | null = null;
+      if (target === 'chat' && sessionId && !turn) {
+        request = { claude: claude.path, sessionId, folder: sessionFolder };
+      } else if (target === 'folder' && folder) {
+        request = { claude: claude.path, sessionId: null, folder };
+      } else if (deps.pet.view().sessions.some((s) => s.sessionId === target)) {
+        request = { claude: claude.path, sessionId: target, folder: null };
+      }
+      if (!request) {
+        add('note', 'Send a message or choose a folder first, then I can open it.');
+        return null;
+      }
+      const result = deps.open(request);
+      add(result.ok || result.copy ? 'note' : 'error', result.message);
+      return result;
     },
     /** The command that continues this conversation in a terminal. */
     resumeCommand(): string | null {

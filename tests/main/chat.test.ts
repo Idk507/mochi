@@ -176,6 +176,7 @@ describe('a chat turn', () => {
         return { cancel: vi.fn() };
       },
       approveHook: 'approve.js',
+      open: () => ({ ok: true, message: 'opened' }),
       platform: 'win32',
       pet: {
         view: () => view(),

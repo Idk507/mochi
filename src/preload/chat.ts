@@ -33,6 +33,7 @@ const api: ChatApi = {
   copySignIn: send(CHAT_IPC.copySignIn),
   copyResume: send(CHAT_IPC.copyResume),
   openGuide: send(CHAT_IPC.openGuide),
+  openSession: send(CHAT_IPC.openSession),
   minimize: send(CHAT_IPC.minimize),
   toggleDock: send(CHAT_IPC.toggleDock),
 };

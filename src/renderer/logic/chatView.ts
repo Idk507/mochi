@@ -88,6 +88,22 @@ export function newReply(previous: ChatState | null, next: ChatState): string | 
   return fresh.length ? fresh.map((item) => item.text).join('\n') : null;
 }
 
+export type SessionChoice = { target: string; label: string };
+
+/** What the "open in Claude Code" arrow can open, most relevant first. */
+export function sessionChoices(chat: ChatState | null, view: PetViewState | null): SessionChoice[] {
+  const choices: SessionChoice[] = [];
+  if (chat?.canContinue) choices.push({ target: 'chat', label: 'This conversation' });
+  for (const session of view?.sessions ?? []) {
+    const state = session.activity === 'waiting' ? 'needs you' : session.activity;
+    choices.push({ target: session.sessionId, label: `${session.project} (${state})` });
+  }
+  if (chat?.folder) {
+    choices.push({ target: 'folder', label: `New session in ${folderLabel(chat.folder)}` });
+  }
+  return choices;
+}
+
 const ACCENTS: Record<string, { accent: string; soft: string }> = {
   mochi: { accent: '#d6457a', soft: '#ffe3ee' },
   bolt: { accent: '#2f7fd1', soft: '#dcedff' },

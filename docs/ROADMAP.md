@@ -107,6 +107,7 @@ without editing settings by hand.
 - [x] Docked chat that follows the pet, minimise, restore and pop-out
 - [x] Redesign: live pet header, step cards, streaming reply, Markdown, plan mode
 - [x] Local assistant replies and commands
+- [ ] Arrow opens a session in the Claude desktop app _(terminal launch tested; hand-off not run)_
 - [ ] Spoken replies _(written; not listened to)_
 - [ ] One-command installers _(written; not run on a clean machine)_
 - [ ] Release workflow _(written; never triggered)_

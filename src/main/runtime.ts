@@ -10,6 +10,7 @@ import { dataPaths } from '../shared/paths';
 import { createChatWindow } from './chat-window';
 import { createChatController } from './claude/chat-controller';
 import { findClaude } from './claude/locate';
+import { createSessionOpener } from './claude/open-session';
 import { runTurn } from './claude/runner';
 import { checkClaude, installPlugin } from './claude/setup';
 import { MAIN } from './constants';
@@ -141,6 +142,11 @@ export function startRuntime(logger: Logger): Runtime {
   });
   const chat = createChatController({
     runner: runTurn,
+    open: createSessionOpener({
+      platform: process.platform,
+      arch: process.arch,
+      env: process.env,
+    }),
     approveHook: resources.approveHook,
     platform: process.platform,
     check: () => checkClaude(findClaude()),

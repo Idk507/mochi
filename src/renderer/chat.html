@@ -33,9 +33,20 @@
             <path d="M3 8h3l4-3.5v11L6 12H3zM13 7a4 4 0 010 6M15 5a7 7 0 010 10" />
           </svg>
         </button>
-        <button id="pop" class="icon" type="button" title="Pop out">
+        <button
+          id="open-session"
+          class="icon"
+          type="button"
+          title="Open in Claude Code"
+          aria-haspopup="menu"
+        >
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d="M11 4h5v5M16 4l-6 6M14 12v4H4V6h4" />
+          </svg>
+        </button>
+        <button id="pop" class="icon" type="button" title="Pop out">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7 3h6l-1 5 3 3H5l3-3zM10 11v6" />
           </svg>
         </button>
         <button id="reset" class="icon" type="button" title="New conversation">
@@ -45,6 +56,8 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14h12" /></svg>
         </button>
       </header>
+
+      <div id="session-menu" role="menu" aria-label="Open in Claude Code" hidden></div>
 
       <div id="context">
         <button id="folder" type="button">Choose a folder</button>

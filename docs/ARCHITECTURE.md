@@ -78,6 +78,10 @@
 - Print mode skips Claude Code's folder trust prompt, so Mochi asks before accepting a folder.
   Allow rules in the user's own settings still apply without asking.
 - The conversation lives in memory. Closing the window hides it; quitting forgets it.
+- `open-session.ts`: the header arrow runs `claude --desktop --resume <id>` in a new terminal
+  (the command needs a TTY). The folder of a followed session is found by matching folder names
+  against Claude Code's project list; transcripts are not read. Where the desktop hand-off is not
+  offered (Linux, Windows on ARM) the terminal command is copied instead.
 
 ### 2.6 Claude Code plugin — `plugin/`
 ```

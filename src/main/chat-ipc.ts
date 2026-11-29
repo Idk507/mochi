@@ -93,6 +93,10 @@ export function registerChatIpc(options: ChatIpcOptions): void {
     if (command) clipboard.writeText(command);
   });
   on(CHAT_IPC.openGuide, nothing, () => shell.openExternal(INSTALL_GUIDE));
+  on(CHAT_IPC.openSession, z.string().check(z.maxLength(128)), (target) => {
+    const result = controller().openSession(target);
+    if (result?.copy) clipboard.writeText(result.copy);
+  });
   on(CHAT_IPC.minimize, nothing, options.minimize);
   on(CHAT_IPC.toggleDock, nothing, options.toggleDock);
 }

@@ -79,6 +79,7 @@ export const CHAT_IPC = {
   copySignIn: 'chat:copy-sign-in',
   copyResume: 'chat:copy-resume',
   openGuide: 'chat:open-guide',
+  openSession: 'chat:open-session',
   minimize: 'chat:minimize',
   toggleDock: 'chat:toggle-dock',
 } as const;
@@ -109,6 +110,8 @@ export type ChatApi = {
   copySignIn(): void;
   copyResume(): void;
   openGuide(): void;
+  /** `chat` (this conversation), `folder`, or the id of a session the pet is following. */
+  openSession(target: string): void;
   minimize(): void;
   toggleDock(): void;
 };
